@@ -386,3 +386,38 @@ def test_sticky_nav_scrollspy_and_charts():
     for marker in ("openHashTarget", "afterprint", "printState"):
         assert marker in js, marker
     assert ".summary-note" in css
+
+
+def test_clear_button_and_legend_bin_highlight():
+    index = read("index.html")
+    css = read("assets/css/site.css")
+    js = read("assets/js/app.js")
+    # Clear affordance in the combobox, labelled, starts hidden.
+    assert 'id="locality-clear"' in index
+    assert 'aria-label="Clear selected locality"' in index
+    assert 'class="clear-button"' in index
+    # 40px target, positioned inside the combobox.
+    assert ".clear-button {" in css
+    assert "min-width: 40px; min-height: 40px" in css
+    # Wiring: click + second Escape clear; visibility synced;
+    # clearing announces and returns to the statewide card.
+    for marker in ("syncClearButton", "locality-clear",
+                   "Selection cleared. Showing the statewide summary.",
+                   "select(null)"):
+        assert marker in js, marker
+    # Compare selects get an empty (clear) option and null state.
+    assert '"\\u2014 none \\u2014"' in js
+    assert "e.target.value || null" in js
+    assert "Pick two localities to compare." in js
+    # Legend bins are items that can be bounded: selected solid
+    # outline + bold + text tag (never color-only), compare dashed.
+    assert 'role="group" aria-label="Map legend"' in index
+    for marker in ("legend-item", "legend-selected", "legend-compare",
+                   "legend-tag-selected", "data-bin", "binOf",
+                   "falls in the "):
+        assert marker in js, marker
+    assert ".legend-item.legend-selected {" in css
+    assert "border-color: var(--selected-stroke)" in css
+    assert ".legend-item.legend-compare {" in css
+    assert "border-style: dashed" in css
+    assert ".legend-tag {" in css

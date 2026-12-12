@@ -64,8 +64,10 @@ matching type — only 4 of the 10 household types have anchors
 and Stability; 1 adult + 1 child has Survival only; the other six
 types have none) — plus what-another-child-costs and
 below-ALICE-Threshold charts, HUD Fair Market Rent context, and a
-citation line (source + vintage) under each heavy figure. Search,
-an A–Z index, compare-two with bar chart, deep links
+citation line (source + vintage) under each heavy figure. Search
+(with a clear button returning to the statewide summary; the map
+legend outlines the range the selected locality — and each compare
+locality — falls in), an A–Z index, compare-two with bar chart, deep links
 (`?locality=spotsylvania-county&household=2p2c`), and folded
 explainers covering why ALICE, EPI, and MIT disagree (MIT shown
 for four spot-check localities within its citation allowance)

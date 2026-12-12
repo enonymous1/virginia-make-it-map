@@ -105,17 +105,59 @@
       var c = rampClass(metricValue(loc)) - 1;
       counts[c] = (counts[c] || 0) + 1;
     });
+    /* Bin (0-based) each marked locality falls in for the current
+       metric + household; -1 when unset. Recomputed on every
+       render, so household/metric switches move the highlight. */
+    function binOf(slug) {
+      var loc = slug && state.bySlug[slug];
+      return loc ? rampClass(metricValue(loc)) - 1 : -1;
+    }
+    var selBin = binOf(state.selected);
+    var cmpBins = [binOf(state.compareA), binOf(state.compareB)];
+    var labels = [];
     var html = "";
     for (var i = 0; i <= breaks.length; i += 1) {
       var label;
       if (i === 0) { label = "<" + fmt(breaks[0]); }
       else if (i === breaks.length) { label = fmt(breaks[i - 1]) + "+"; }
       else { label = fmt(breaks[i - 1]) + "\u2013" + fmt(breaks[i]); }
-      html += '<span><span class="swatch" aria-hidden="true" ' +
+      labels.push(label);
+      var cls = "legend-item";
+      var tags = "";
+      if (i === cmpBins[0] || i === cmpBins[1]) {
+        cls += " legend-compare";
+        if (i === cmpBins[0]) {
+          tags += '<span class="legend-tag">Compare A</span>';
+        }
+        if (i === cmpBins[1]) {
+          tags += '<span class="legend-tag">Compare B</span>';
+        }
+      }
+      if (i === selBin) {
+        cls += " legend-selected";
+        tags += '<span class="legend-tag legend-tag-selected">Selected</span>';
+      }
+      html += '<span class="' + cls + '" data-bin="' + i + '">' +
+        '<span class="swatch" aria-hidden="true" ' +
         'style="background:var(--ramp-' + (i + 1) + ')"></span>' +
-        esc(label) + " (" + (counts[i] || 0) + ")</span>";
+        esc(label) + " (" + (counts[i] || 0) + ")" + tags + "</span>";
     }
-    $("legend").innerHTML = html;
+    var legend = $("legend");
+    legend.innerHTML = html;
+    var notes = [];
+    if (selBin >= 0) {
+      notes.push(state.bySlug[state.selected].name +
+        " falls in the " + labels[selBin] + " range");
+    }
+    [["compareA", cmpBins[0], "Compare A"],
+     ["compareB", cmpBins[1], "Compare B"]].forEach(function (c) {
+      if (c[1] >= 0) {
+        notes.push(c[2] + " (" + state.bySlug[state[c[0]]].name +
+          ") falls in the " + labels[c[1]] + " range");
+      }
+    });
+    legend.setAttribute("aria-label",
+      "Map legend" + (notes.length ? ". " + notes.join(". ") + "." : ""));
     $("metric-definition").textContent = METRIC_DEFS[state.metric];
   }
 
@@ -403,7 +445,14 @@
   function renderCompare() {
     var a = state.bySlug[state.compareA], b = state.bySlug[state.compareB];
     var table = $("compare-table");
-    if (!a || !b) { table.querySelector("tbody").innerHTML = ""; return; }
+    if (!a || !b) {
+      table.querySelector("thead").innerHTML = "";
+      table.querySelector("tbody").innerHTML = "";
+      $("compare-chart").innerHTML = "";
+      $("compare-caption").textContent =
+        "Pick two localities to compare.";
+      return;
+    }
     var meta = householdMeta(state.household);
     var cmax = Math.max(total(a, state.household), total(b, state.household));
     $("compare-chart").innerHTML = [a, b].map(function (l) {
@@ -468,13 +517,30 @@
     });
   }
 
+  function syncClearButton() {
+    var btn = $("locality-clear");
+    if (!btn) { return; }
+    btn.hidden = !(state.selected || $("locality-search").value);
+  }
+
   function select(slug, focusDetail) {
     state.selected = slug;
-    setRoving(slug);
+    /* Clearing keeps one map tab stop: roving falls back to the
+       first locality alphabetically, as on first load. */
+    setRoving(slug || state.data.localities.slice().sort(function (a, b) {
+      return a.name.localeCompare(b.name);
+    })[0].slug);
     refresh();
     var input = $("locality-search");
     if (slug && state.bySlug[slug]) { input.value = state.bySlug[slug].name; }
-    if (!slug) { input.value = ""; return; }
+    syncClearButton();
+    if (!slug) {
+      input.value = "";
+      syncClearButton();
+      $("detail-live").textContent =
+        "Selection cleared. Showing the statewide summary.";
+      return;
+    }
     var card = $("detail-card");
     var rect = card.getBoundingClientRect();
     var reduced = window.matchMedia(
@@ -654,6 +720,11 @@
     });
     ["compare-a", "compare-b"].forEach(function (id) {
       var sel = $(id);
+      /* Empty first option is the clear affordance for these
+         native selects: choosing it unsets that side. */
+      var none = document.createElement("option");
+      none.value = ""; none.textContent = "\u2014 none \u2014";
+      sel.appendChild(none);
       sorted.forEach(function (loc) {
         var o = document.createElement("option");
         o.value = loc.slug; o.textContent = loc.name;
@@ -663,10 +734,10 @@
     $("compare-a").value = state.compareA;
     $("compare-b").value = state.compareB;
     $("compare-a").addEventListener("change", function (e) {
-      state.compareA = e.target.value; refresh();
+      state.compareA = e.target.value || null; refresh();
     });
     $("compare-b").addEventListener("change", function (e) {
-      state.compareB = e.target.value; refresh();
+      state.compareB = e.target.value || null; refresh();
     });
     $("compare-add").addEventListener("click", function () {
       if (!state.selected) { return; }
@@ -720,7 +791,14 @@
         input.removeAttribute("aria-activedescendant");
       }
     }
-    input.addEventListener("input", function () { active = -1; openList(); });
+    input.addEventListener("input", function () {
+      active = -1; openList(); syncClearButton();
+    });
+    $("locality-clear").addEventListener("click", function () {
+      closeList();
+      select(null);
+      input.focus();
+    });
     input.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
@@ -736,7 +814,12 @@
         select(matches[active].slug, true);
         input.value = matches[active].name;
         closeList();
-      } else if (e.key === "Escape") { closeList(); }
+      } else if (e.key === "Escape") {
+        /* First Escape closes the list; a second one (list already
+           closed) clears the selection, like the clear button. */
+        if (!list.hidden) { closeList(); }
+        else if (state.selected || input.value) { select(null); }
+      }
     });
     list.addEventListener("click", function (e) {
       var slug = e.target.dataset && e.target.dataset.slug;
@@ -841,11 +924,11 @@
   function init() {
     var params = new URLSearchParams(location.search);
     Promise.all([
-      fetch("data/site_data.json?v=20261211-03").then(function (r) {
+      fetch("data/site_data.json?v=20261211-04").then(function (r) {
         if (!r.ok) { throw new Error("site_data.json " + r.status); }
         return r.json();
       }),
-      fetch("data/map_paths.json?v=20261211-03").then(function (r) {
+      fetch("data/map_paths.json?v=20261211-04").then(function (r) {
         if (!r.ok) { throw new Error("map_paths.json " + r.status); }
         return r.json();
       })
@@ -911,6 +994,10 @@
       buildControls();
       renderExplainers();
       refresh();
+      if (state.selected) {
+        $("locality-search").value = state.bySlug[state.selected].name;
+      }
+      syncClearButton();
       if (notices.length) {
         var notice = $("deep-link-notice");
         notice.textContent = notices.join(" ");

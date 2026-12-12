@@ -496,7 +496,16 @@ button:focus-visible, summary:focus-visible, a:focus-visible {
 }
 .search-control { flex: 1 1 16rem; max-width: 26rem; }
 .combobox { position: relative; }
-.combobox input { width: 100%; }
+.combobox input { width: 100%; padding-right: 2.9rem; }
+.clear-button {
+  position: absolute; right: 0.2rem; top: 50%; transform: translateY(-50%);
+  width: 2.5rem; height: 2.5rem; min-width: 40px; min-height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  font: inherit; font-size: 1.35rem; line-height: 1; cursor: pointer;
+  color: var(--muted); background: transparent; border: 0;
+  border-radius: 0.4rem;
+}
+.clear-button:hover { color: var(--text); background: var(--surface); }
 #search-listbox {
   position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 0.25rem);
   margin: 0; padding: 0.25rem; list-style: none; max-height: 16rem;
@@ -558,10 +567,35 @@ button:focus-visible, summary:focus-visible, a:focus-visible {
   display: flex; flex-wrap: wrap; gap: 0.75rem;
   justify-content: space-between; align-items: center;
 }
-.legend { display: flex; flex-wrap: wrap; gap: 0.35rem 0.7rem; font-size: 0.85rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.35rem 0.45rem; font-size: 0.85rem; }
+.legend-item {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  padding: 0.12rem 0.4rem; border: 2px solid transparent;
+  border-radius: 0.45rem; white-space: nowrap;
+}
 .legend .swatch {
   display: inline-block; width: 1rem; height: 1rem; border-radius: 0.25rem;
-  border: 1px solid var(--border); vertical-align: -0.2rem; margin-right: 0.3rem;
+  border: 1px solid var(--border); flex: none;
+}
+/* Selected locality's bin: solid outline + bold + text tag, so the
+   highlight never relies on color alone. Compare bins get a dashed
+   outline; a bin holding both keeps the solid selected outline and
+   carries both tags. */
+.legend-item.legend-compare {
+  border-color: var(--muted); border-style: dashed;
+}
+.legend-item.legend-selected {
+  border-color: var(--selected-stroke); border-style: solid;
+  background: var(--surface); font-weight: 700;
+}
+.legend-tag {
+  font-size: 0.68rem; font-weight: 700; line-height: 1.5;
+  border: 1px solid currentColor; border-radius: 999px;
+  padding: 0 0.35rem; white-space: nowrap;
+}
+.legend-tag-selected {
+  background: var(--selected-stroke); border-color: var(--selected-stroke);
+  color: var(--bg);
 }
 .zoom-controls { display: flex; gap: 0.35rem; }
 .zoom-controls button, .accordion-tools button, .detail-actions button {

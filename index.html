@@ -10,8 +10,8 @@
   <meta property="og:title" content="What It Takes to Make It in Virginia">
   <meta property="og:description" content="Interactive choropleth map of the income a household needs to cover the basics in all 133 Virginia counties and independent cities, by household type, with component breakdowns and open data.">
   <meta property="og:url" content="https://enonymous1.github.io/virginia-make-it-map/">
-  <link rel="icon" href="favicon.svg?v=20261211-03" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261211-03">
+  <link rel="icon" href="favicon.svg?v=20261211-04" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261211-04">
   <script>
     // Pre-paint theme resolution: runs before first paint so the page
     // never flashes the wrong theme. The stored values are the MODE
@@ -148,6 +148,8 @@
                      aria-expanded="false" aria-controls="search-listbox"
                      aria-autocomplete="list" autocomplete="off"
                      placeholder="Type a county or city name">
+              <button type="button" id="locality-clear" class="clear-button"
+                      aria-label="Clear selected locality" hidden>&times;</button>
               <ul id="search-listbox" role="listbox" hidden></ul>
             </div>
           </div>
@@ -155,7 +157,7 @@
         <p class="assumption-line" id="assumption-line"></p>
         <p class="metric-definition" id="metric-definition"></p>
         <div class="map-toolbar">
-          <div class="legend" id="legend" aria-label="Map legend"></div>
+          <div class="legend" id="legend" role="group" aria-label="Map legend"></div>
           <div class="zoom-controls" role="group" aria-label="Map zoom">
             <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
             <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
@@ -473,7 +475,7 @@
       benefits-eligibility calculator.</p>
   </footer>
 
-  <script src="assets/js/theme-picker.js?v=20261211-03"></script>
-  <script src="assets/js/app.js?v=20261211-03"></script>
+  <script src="assets/js/theme-picker.js?v=20261211-04"></script>
+  <script src="assets/js/app.js?v=20261211-04"></script>
 </body>
 </html>

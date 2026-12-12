@@ -6,6 +6,17 @@ Semantic Versioning where the project is versioned.
 
 ## [Unreleased]
 
+### Added
+
+- Clear button in the Find-a-locality combobox (also second
+  Escape) returning to the statewide summary card, and an empty
+  "— none —" option clearing either compare select. The map
+  legend now bounds the range the selected locality falls in
+  (solid outline, bold, "Selected" tag) and marks each compare
+  locality's range with a dashed outline and Compare A/B tag,
+  updating as household or metric changes move localities
+  between ranges.
+
 ### Changed
 
 - Tax-map-parity site upgrade: sticky section nav with scrollspy
