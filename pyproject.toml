@@ -1,8 +1,8 @@
 # Tooling for this repo only. The site has no runtime dependencies
 # and the Python tools are standard-library only; this file exists so
-# ruff and pytest have one agreed configuration. CI pins the ruff
-# version (ruff==0.17.6) so an upstream release cannot turn CI red
-# on a change that has nothing to do with it.
+# ruff and pytest have one agreed configuration. Their versions are
+# pinned exactly in requirements-dev.txt so an upstream release
+# cannot turn CI red on a change that has nothing to do with it.
 [project]
 name = "virginia-make-it-map"
 version = "1.0.0"

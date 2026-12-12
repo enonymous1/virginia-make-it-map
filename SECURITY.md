@@ -16,6 +16,3 @@ are therefore content injection through a future change, a
 compromised dependency or action in the build pipeline, and
 anything accidentally committed to the repository. Reports about
 any of those are welcome.
-
-Placeholder tokens and demo copy in a fresh template copy are not
-vulnerabilities.

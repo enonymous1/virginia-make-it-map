@@ -3,8 +3,8 @@
  * The stored localStorage values are the MODE (light/dark/auto) and
  * the PALETTE name, never the resolved theme, so Auto keeps
  * following the OS. Missing or invalid stored values fall back to
- * the project defaults below (init_project.py --mode/--palette
- * rewrites them; a visitor's stored choice still wins). The inline
+ * the project defaults below (Auto mode, Ocean palette; a
+ * visitor's stored choice still wins). The inline
  * pre-paint script in each page's <head> applies the initial
  * mode/theme/palette before first paint; this file wires up the
  * dropdown and live OS changes.

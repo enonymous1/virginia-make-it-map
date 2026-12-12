@@ -4,10 +4,38 @@ Thanks for helping improve What It Takes to Make It in Virginia.
 
 ## Before you open a pull request
 
-Run the same gates CI runs (single-line commands, PowerShell-safe):
+Install the dev tools first (pytest and the pinned ruff; the site
+and tools themselves have no runtime dependencies), then run the
+same gates CI runs (`.github/workflows/check.yml`; single-line
+commands, PowerShell-safe). The JavaScript syntax checks need
+Node.
+
+```powershell
+pip install -r requirements-dev.txt
+```
+
+```powershell
+python tools/validate_data.py
+```
+
+```powershell
+python tools/build_data.py --check
+```
 
 ```powershell
 python tools/check_site.py
+```
+
+```powershell
+python tools/build_site.py
+```
+
+```powershell
+node --check assets/js/theme-picker.js
+```
+
+```powershell
+node --check assets/js/app.js
 ```
 
 ```powershell

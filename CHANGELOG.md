@@ -6,6 +6,21 @@ Semantic Versioning where the project is versioned.
 
 ## [Unreleased]
 
+### Fixed
+
+- Pre-push review fixes: ALICE state anchors now use the
+  school-age budget variants matching EPI child ages, with the
+  4-of-10 household-type anchor coverage disclosed; the
+  `alice_county.csv` threshold columns are documented as
+  household-mix-weighted download-only fields; data licensing
+  files name `data/site_data.json` (not a nonexistent
+  `epi_budgets.json`); the DOLI minimum-wage link and the
+  $13.75/hour rate from 2027-01-01 are documented; checker
+  years derive from `data/source_metadata.json`; and the
+  contributor/CI gate list, deployment checklist, and data
+  refresh runbook (prior-vintage archiving, README headline
+  figures) were completed.
+
 ## 1.0.0 - 2026-12-11
 
 ### Added

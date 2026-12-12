@@ -1,4 +1,4 @@
-The EPI-derived data files in this directory (epi_budgets.csv, epi_budgets.json, and derived hourly/gap fields wherever they appear) are licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/
+The EPI-derived data in this directory (epi_budgets.csv, the EPI-derived fields in site_data.json, and derived hourly/gap fields wherever they appear) is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 Other data files keep their sources' terms; see NOTICE and source_metadata.json in this directory. The site code is MIT licensed (see ../LICENSE).
 

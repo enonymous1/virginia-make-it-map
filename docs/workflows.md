@@ -10,13 +10,16 @@ in the same commit that changes a workflow.
 
 Runs on pushes and pull requests to `main` (and manually). It
 calls the reusable Check workflow; it has no steps of its own.
+Concurrency cancels a still-running check when a newer push lands
+on the same ref.
 
 ### Check — `.github/workflows/check.yml`
 
 Reusable workflow (`workflow_call`) called by CI and by the Pages
 validate job, so the checks exist in exactly one place. Steps:
-checkout, set up Python 3.12, install pytest and the pinned ruff,
-run pytest, lint `tools/` and `tests/` with ruff, run
+checkout, set up Python 3.12, install the dev tools pinned in
+`requirements-dev.txt` (pytest and ruff), lint the repo with ruff,
+run pytest, run
 `tools/validate_data.py` (build-failing data guards),
 `tools/build_data.py --check` (generated JSON in sync),
 `tools/check_site.py` (including the first-load payload budget),
@@ -57,7 +60,8 @@ in `docs/updating-data.md`.
 ### Check external links — `.github/workflows/check-links.yml`
 
 Monthly (17th) plus manual dispatch. Runs `tools/check_links.py`
-over `index.html`, `README.md`, and `docs/*.md`. Bot-blocked
+over `index.html`, `README.md`, `docs/*.md`, and
+`data/site_data.json` (the official-source links). Bot-blocked
 hosts on the documented allowlist (data.virginia.gov,
 www.epi.org, www.unitedforalice.org, livingwage.mit.edu) report
 as "blocked — verify by hand," not breakage. Broken links open or
@@ -66,8 +70,11 @@ update one tracking issue.
 ### Release — `.github/workflows/release.yml`
 
 Runs on `v*.*.*` tags. The verify job checks the tag against the
-newest `CHANGELOG.md` heading and re-runs the full gate
-(ruff, pytest, data validation, generated-data sync, JS syntax);
+newest `CHANGELOG.md` heading and re-runs the full gate — the same
+steps as the Check workflow (ruff, pytest, data validation,
+generated-data sync, site checks, staging smoke test, JS syntax
+for both scripts), kept in step by hand because the tag check
+means it cannot simply call the reusable workflow;
 the release job then publishes a source zip (`git archive`) plus
 `SHA256SUMS.txt` as a GitHub Release. Tags with a suffix
 (`v1.0.0-rc.1`) are pre-releases — cut the rc first to prove the
@@ -75,9 +82,10 @@ workflow, then the real tag on the same commit.
 
 ### Dependabot — `.github/dependabot.yml`
 
-Grouped monthly updates for GitHub Actions only. There is no pip
-ecosystem entry because the Python tools are standard-library
-only; add one (grouped monthly) if a dependency ever lands.
+Grouped monthly updates, one PR per ecosystem: GitHub Actions,
+and pip for the dev-only tools pinned in `requirements-dev.txt`
+(pytest, ruff). The site and `tools/` scripts themselves are
+standard-library only and have no runtime dependencies to watch.
 
 ## Actions used
 
@@ -93,6 +101,7 @@ only; add one (grouped monthly) if a dependency ever lands.
 
 Version policy: major-version pins, bumped as Dependabot grouped
 monthly PRs. `upload-pages-artifact` and `deploy-pages` always
-move as a pair. Ruff is pinned exactly (`ruff==0.17.6`) in the
-Check workflow so a lint release cannot turn CI red on an
+move as a pair. The dev tools are pinned exactly in
+`requirements-dev.txt` — the one place every workflow installs
+from — so a pytest or ruff release cannot turn CI red on an
 unrelated change.

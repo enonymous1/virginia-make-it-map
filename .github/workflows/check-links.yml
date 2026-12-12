@@ -1,10 +1,12 @@
 name: Check external links
 
 # Monthly check that the official-source links in index.html,
-# README.md, and docs/*.md still resolve. The checker
+# README.md, docs/*.md, and data/site_data.json still resolve.
+# The checker
 # (tools/check_links.py, stdlib only) probes each unique https URL
 # once; bot-blocked hosts on its documented allowlist
-# (doe.virginia.gov 403s datacenter IPs) are reported as
+# (data.virginia.gov, www.epi.org, www.unitedforalice.org,
+# livingwage.mit.edu) are reported as
 # verify-by-hand, not breakage.
 #
 # It never edits anything. All links ok: green run with a step

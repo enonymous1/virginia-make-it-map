@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Check external links in index.html, README, and docs for rot.
+"""Check external links in the site, README, docs, and data for rot.
 
 Stdlib-only, consistent with the other checkers: extract every
-https:// URL from the site page, README, and docs/*.md, dedupe, and
+https:// URL from the site page, README, docs/*.md, and
+data/site_data.json (where the generated official-source links
+live -- unscanned, a dead source URL there ships silently), dedupe, and
 probe each politely (HEAD, falling back to a ranged GET when a
 server rejects HEAD). It never edits anything; the monthly
 workflow opens one tracking issue when links break.
@@ -38,7 +40,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 USER_AGENT = (
     "virginia-make-it-map link checker "
-    "(+https://github.com/enonymous1/virginia-sales-tax-map; "
+    "(+https://github.com/enonymous1/virginia-make-it-map; "
     "monthly external-link check, contact via GitHub issues)"
 )
 TIMEOUT_SECONDS = 20
@@ -75,6 +77,8 @@ def link_sources() -> list[Path]:
         REPO_ROOT / "index.html",
         REPO_ROOT / "README.md",
         *sorted((REPO_ROOT / "docs").glob("*.md")),
+        # Generated official-source links (meta.sources) live here.
+        REPO_ROOT / "data" / "site_data.json",
     ]
 
 

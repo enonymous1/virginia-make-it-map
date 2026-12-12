@@ -47,8 +47,55 @@ So this site never calls any locality figure "the survival
 income." ALICE state budgets are reference anchors; the map layer
 is always named "EPI modest-yet-adequate budget (2025$)".
 
-ALICE publishes hourly wages on a 2,000-hour basis; this site
-normalizes hourly figures to 2,080 hours when shown beside EPI.
+### ALICE anchors: which types, which variant
+
+The anchors are Virginia **state averages** (2024 dollars), not
+locality budgets, and they exist for only **4 of the 10**
+household types — the ones where ALICE publishes a matching
+type:
+
+| Household type | ALICE Survival (VA avg) | ALICE Stability (VA avg) |
+| --- | --- | --- |
+| 1 adult (`1p0c`) | $35,796 ("Single Adult") | $59,076 ("Single Adult") |
+| 1 adult + 1 child, age 4 (`1p1c`) | $51,180 ("One Adult One Child") | — none published |
+| 2 adults (`2p0c`) | $48,852 ("Two Adults") | $82,476 ("Two Adults") |
+| 2 adults + 2 children, ages 4 and 8 (`2p2c`) | $79,152 ("Two Adults Two Children") | $121,572 ("Two Adults Two Children") |
+
+The other six types (1 adult + 2/3/4 children; 2 adults +
+1/3/4 children) have no anchor, and 1 adult + 1 child has no
+Stability anchor: the detail panel simply shows no ALICE tick
+for those selections rather than substituting a different
+household.
+
+For the child types the anchor is ALICE's school-age variant
+("One Adult One Child" / "Two Adults Two Children"), chosen
+because it matches EPI's fixed child ages (4; 4 and 8) better
+than ALICE's childcare variants ("One Adult One Childcare",
+$60,804 Survival; "Two Adults Two Childcare", $98,292 Survival
+/ $144,492 Stability), which price infant/preschool childcare
+that EPI's age-4-and-up households do not include. Using the
+childcare rows would inflate the ALICE side of the comparison
+for a reason that has nothing to do with the locality. The
+childcare rows remain in `data/alice_state_budgets.csv` as
+published; they are just not used as anchors.
+
+The disagreement explainer's table follows the same rules: its
+rows are 1 adult, 1 adult + 1 child, and 2 adults + 2 children;
+the ALICE columns are the state-average school-age-variant
+anchors above (2024 dollars, against EPI's 2025 dollars); and
+the blank Stability cell for 1 adult + 1 child means ALICE
+publishes no matching Stability type — not a zero, and not a
+missing locality figure. The table caption has to carry those
+three facts (state average, variant, blank-cell meaning) or the
+comparison misleads.
+
+ALICE publishes hourly wages on a 2,000-hour basis (kept in the
+CSV as `hourly_wage_as_published`), but this site does not show
+ALICE hourly figures at all — anchors are annual only — so no
+hourly normalization is applied on the page. Do not compare the
+published ALICE hourly wage directly with the EPI hourly
+equivalent below (annual / 2,080) without converting the basis
+first.
 
 ## Derived fields (computed by this project)
 
@@ -58,15 +105,23 @@ normalizes hourly figures to 2,080 hours when shown beside EPI.
   median (all household sizes; a context line, not like-for-like),
   and the ratio total / median.
 - **Minimum-wage jobs needed** = total / ($12.77 × 2,080 =
-  $26,562), Virginia minimum wage 2026, Va. Code § 40.1-28.10.
+  $26,562), Virginia minimum wage for 2026, Va. Code
+  § 40.1-28.10 (see the
+  [Virginia DOLI payment-of-wage page](https://doli.virginia.gov/programs/labor-law/payment-of-wage/)).
+  The rate rises to $13.75/hour from 2027-01-01; the comparison
+  updates with the refresh runbook in
+  [updating-data.md](updating-data.md).
 - **Child delta** = total with one more child − total, same
   adults, same locality.
 - **Rank / percentile** among the 133 localities per household
   type (1 = highest required income).
 - **ALICE below-threshold share** = (poverty + ALICE households)
   / total households, from United For ALICE county counts. The
-  underlying county threshold is household-mix-weighted, so it is
-  never shown as a dollar budget.
+  underlying county thresholds (`threshold_under65` /
+  `threshold_65plus` in `alice_county.csv`) are
+  household-mix-weighted, so they are never shown as dollar
+  budgets on the page; they ship in the downloadable CSV only.
+  Schema and caveat: [data-sources.md](data-sources.md).
 - **HUD shared-area count** = number of Virginia localities in
   the same HUD rent area (64 areas cover 133 localities).
 
@@ -93,8 +148,10 @@ in both themes.
   an area (Spotsylvania and Arlington have identical FMRs).
   Context only, never a standalone layer.
 - **ALICE county hardship** is 2024 counts; the data year lags
-  roughly two years. History 2010–2024 is in the canonical CSV
-  (2010/2012 include the former Bedford City, 134 rows).
+  roughly two years. History in the canonical CSV covers 2010,
+  2012, 2014, 2016, 2018, 2019, and 2021–2024 — not annual
+  (2010/2012 include the former Bedford City, 134 rows those
+  years).
 
 ## What is not in v1, and why
 

@@ -83,7 +83,7 @@ SOURCES = [
      "url": "https://www.huduser.gov/portal/datasets/fmr.html"},
     {"name": "Virginia minimum wage",
      "detail": "$12.77/hour in 2026 (Va. Code 40.1-28.10).",
-     "url": "https://www.doli.virginia.gov/labor-law/virginia-minimum-wage-act/"},
+     "url": "https://doli.virginia.gov/programs/labor-law/payment-of-wage/"},
     {"name": "MIT Living Wage Calculator (spot-checks)",
      "detail": "Four named localities in the disagreement explainer only, "
                "within the citation allowance.",
@@ -101,33 +101,40 @@ def num(value: str) -> float:
 
 
 def alice_anchors(state_rows: list[dict[str, str]]) -> dict[str, dict]:
-    """Map EPI household codes to nearest ALICE state budget anchors."""
-    def find(budget: str, *needles: str) -> float | None:
+    """Map EPI household codes to ALICE state budget anchors.
+
+    Only 4 of the 10 household types have anchors: the ones where
+    ALICE publishes a matching state-average type (1p1c has Survival
+    only; ALICE publishes no matching Stability type). For the child
+    types the anchor is the school-age variant ("One Adult One
+    Child" / "Two Adults Two Children"), matching EPI's fixed child
+    ages (4; 4 and 8), not the infant/preschool childcare variants
+    ("... Childcare"), which stay in the CSV as published. See
+    docs/methodology.md. Matching is exact-label so a childcare row
+    can never satisfy a school-age lookup (or vice versa).
+    """
+    def find(budget: str, label: str) -> float | None:
         for row in state_rows:
-            if budget not in row["budget_type"].lower():
+            if row["budget_type"].lower() != budget:
                 continue
-            label = row["household_type"].lower()
-            if label == needles[0] or all(n in label for n in needles):
+            if row["household_type"].lower() == label:
                 return num(row["annual_total"])
         return None
 
     anchors: dict[str, dict] = {}
     mapping = {
-        "1p0c": (("single adult",), ("single adult",)),
-        "1p1c": (("one adult one childcare",), None),
-        "2p0c": (("two adults",), ("two adults",)),
-        "2p2c": (("two adults two childcare",),
-                 ("two adults two childcare",)),
+        "1p0c": ("single adult", "single adult"),
+        "1p1c": ("one adult one child", None),
+        "2p0c": ("two adults", "two adults"),
+        "2p2c": ("two adults two children", "two adults two children"),
     }
-    for code, (surv_needles, stab_needles) in mapping.items():
+    for code, (surv_label, stab_label) in mapping.items():
         entry: dict[str, float] = {}
-        surv = find("survival", *surv_needles)
-        if surv is None and code == "1p1c":
-            surv = find("survival", "1 adult", "child care")
+        surv = find("survival", surv_label)
         if surv is not None:
             entry["survival"] = surv
-        if stab_needles:
-            stab = find("stability", *stab_needles)
+        if stab_label:
+            stab = find("stability", stab_label)
             if stab is not None:
                 entry["stability"] = stab
         if entry:

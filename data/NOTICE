@@ -6,9 +6,11 @@ EPI Family Budget Calculator (primary layer)
 Economic Policy Institute. 2026. Family Budget Calculator.
 https://www.epi.org/resources/budget/
 
-epi_budgets.csv / epi_budgets.json are the Virginia subset of the EPI
-2026 Family Budget Calculator county file (2025 dollars), with hourly
-and gap fields derived by this project. Changes from the original:
+epi_budgets.csv is the Virginia subset of the EPI 2026 Family
+Budget Calculator county file (2025 dollars), and the EPI-derived
+fields in site_data.json come from it, with hourly and gap fields
+derived by this project. (site_data.json also carries the other
+layers below, which keep their own terms.) Changes from the original:
 Virginia rows only; columns renamed; derived fields added. Licensed
 CC BY-NC-SA 4.0 (see LICENSE in this directory), per EPI's published
 terms for non-commercial use with attribution. This site is
@@ -22,6 +24,29 @@ alice_state_budgets.csv and alice_county.csv republish the state
 Household Survival/Stability budget tables and county
 poverty/ALICE/above-threshold counts with attribution. County-level
 ALICE budget tables are NOT included (permission requested).
+
+The state budgets are Virginia state averages (2024 dollars). On
+the page they appear as reference anchors for only 4 of the 10
+household types (1 adult, 2 adults, and 2 adults + 2 children,
+Survival and Stability; 1 adult + 1 child, Survival only), using
+the school-age variants "One Adult One Child" ($51,180) and
+"Two Adults Two Children" ($79,152 / $121,572) to match EPI's
+child ages (4; 4 and 8), rather than the infant/preschool
+childcare variants, which remain in the CSV as published.
+
+alice_county.csv columns: fips, locality, year, households,
+poverty_households, alice_households, above_households,
+threshold_under65, threshold_65plus (data years 2010, 2012, 2014,
+2016, 2018, 2019, 2021-2024; not annual). The two threshold
+columns are the locality ALICE Threshold in annual dollars for
+households headed by someone under 65 / 65 or older. Each is
+household-mix-weighted -- weighted by that locality's actual mix
+of household types -- so neither is the Survival budget for any
+one household type and neither is comparable to an EPI household
+budget; early-year values are rounded to the nearest $5,000.
+They ship in the downloadable CSV for provenance with this
+caveat; they are not shown as dollar budgets on the page, which
+shows only the counts and the below-threshold share.
 
 U.S. Census Bureau, American Community Survey (context)
 -------------------------------------------------------
@@ -43,6 +68,8 @@ the methodology explainer only, within the Institute's published
 
 Boundaries
 ----------
-virginia-localities.geojson and map_paths.json are reused from the
-companion virginia-sales-tax-map project (Census county-equivalent
-boundaries), same author.
+virginia-localities.geojson and map_paths.json are U.S. Census
+Bureau county-equivalent boundaries (public domain), reused via
+the companion virginia-sales-tax-map project, same author.
+Acknowledgment to the Census Bureau for the boundary geography
+and to the companion project for the derived map paths.

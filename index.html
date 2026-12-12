@@ -10,15 +10,15 @@
   <meta property="og:title" content="What It Takes to Make It in Virginia">
   <meta property="og:description" content="Interactive choropleth map of the income a household needs to cover the basics in all 133 Virginia counties and independent cities, by household type, with component breakdowns and open data.">
   <meta property="og:url" content="https://enonymous1.github.io/virginia-make-it-map/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261211-01">
+  <link rel="icon" href="favicon.svg?v=20261211-02" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261211-02">
   <script>
     // Pre-paint theme resolution: runs before first paint so the page
     // never flashes the wrong theme. The stored values are the MODE
     // (light/dark/auto) and the PALETTE name, never the resolved
     // theme; missing or invalid stored values fall back to the
-    // project defaults below (init_project.py --mode/--palette
-    // rewrites them; a visitor's stored choice still wins). Keep
+    // project defaults below (Auto mode, Ocean palette; a
+    // visitor's stored choice still wins). Keep
     // this block identical on every page.
     (function () {
       var DEFAULT_MODE = "auto";
@@ -53,7 +53,7 @@
       <a href="#map-section">Map</a>
       <a href="#compare-section">Compare</a>
       <a href="#explainers">Methodology</a>
-      <a href="https://enonymous1.github.io/virginia-sales-tax-map/" rel="noopener">Sales tax map</a>
+      <a href="https://enonymous1.github.io/virginia-sales-tax-map/" target="_blank" rel="noopener noreferrer">Sales tax map<span class="visually-hidden"> (opens in new tab)</span></a>
     </nav>
     <div class="theme-picker" data-theme-picker>
       <button type="button" class="theme-picker-button" data-theme-picker-button
@@ -119,11 +119,16 @@
         Calculator, 2026 edition). Children are ages 4 and 8 in the two-child
         budgets — no infant care. Two-adult households assume both adults
         work. No savings. <a href="#methodology">Methodology and caveats</a>.</p>
+      <p class="freshness-line">Data checked December 11, 2026. Vintages:
+        EPI budgets in 2025 dollars (2026 edition); ALICE (Asset Limited,
+        Income Constrained, Employed) 2024; ACS (American Community
+        Survey) 2024 5-year; HUD Fair Market Rents FY2026.</p>
       <div class="stat-strip" id="stat-strip" aria-label="Statewide summary"></div>
     </section>
 
     <section id="map-section" class="section" aria-labelledby="map-heading">
       <h2 id="map-heading" class="visually-hidden">Map</h2>
+      <p id="deep-link-notice" class="deep-link-notice" role="status" hidden></p>
       <div class="controls" role="group" aria-label="Map controls">
         <label class="control">
           <span>Household</span>
@@ -132,8 +137,8 @@
         <label class="control">
           <span>Map shows</span>
           <select id="metric-select">
-            <option value="required">Required income (EPI budget)</option>
-            <option value="gap">Gap vs median household income</option>
+            <option value="required">Required income</option>
+            <option value="gap">Gap vs median income</option>
             <option value="alice">Share below ALICE Threshold</option>
           </select>
         </label>
@@ -202,7 +207,7 @@
     </section>
 
     <section id="compare-section" class="section" aria-labelledby="compare-heading">
-      <h2 id="compare-heading">Compare two localities</h2>
+      <h2 id="compare-heading" tabindex="-1">Compare two localities</h2>
       <div class="controls">
         <label class="control"><span>First</span>
           <select id="compare-a"></select></label>
@@ -276,7 +281,7 @@
           </table>
           </div>
           <p class="source-note">Living wage data sourced from the Living Wage
-            Institute via <a href="https://livingwage.mit.edu" rel="noopener">livingwage.mit.edu</a>
+            Institute via <a href="https://livingwage.mit.edu" target="_blank" rel="noopener noreferrer">livingwage.mit.edu<span class="visually-hidden"> (opens in new tab)</span></a>
             (updated February 15, 2026; hourly wage &times; 2,080 hours, two
             earners for the two-adult row). Shown for four localities within
             the Institute's citation allowance; a license request for wider
@@ -300,13 +305,15 @@
               weeks). For two-adult households the per-earner figure assumes
               both earn the same.</dd>
             <dt>Gap vs median household income</dt>
-            <dd>EPI total minus the ACS 2024 5-year median household income
+            <dd>EPI total minus the American Community Survey (ACS) 2024 5-year median
+              household income
               (all household sizes — a context line, not a like-for-like
               household). The median's margin of error is shown in the
               detail panel.</dd>
             <dt>Minimum-wage comparison</dt>
-            <dd>Virginia minimum wage is $12.77/hour in 2026
-              (Va. Code &sect; 40.1-28.10), or $26,562 a year full-time.
+            <dd>Virginia minimum wage is $12.77/hour in 2026, rising to
+              $13.75 on January 1, 2027 (Va. Code &sect; 40.1-28.10), or
+              $26,562 a year full-time at the 2026 rate.
               &ldquo;Minimum-wage jobs needed&rdquo; divides the budget by
               that annual figure.</dd>
             <dt>ALICE Threshold share</dt>
@@ -382,7 +389,7 @@
             <li><a href="data/alice_state_budgets.csv">alice_state_budgets.csv</a> — ALICE Virginia state Survival/Stability budgets</li>
             <li><a href="data/acs_context.csv">acs_context.csv</a> — ACS median household income and gross rent with margins of error</li>
             <li><a href="data/hud_fmr.csv">hud_fmr.csv</a> — HUD FY2026 Fair Market Rents by locality</li>
-            <li><a href="data/localities.csv">localities.csv</a> — the 133 localities, FIPS codes, and slugs</li>
+            <li><a href="data/localities.csv">localities.csv</a> — the 133 localities, federal locality (FIPS) codes, and slugs</li>
             <li><a href="data/virginia-localities.geojson">virginia-localities.geojson</a> — boundaries</li>
             <li><a href="data/source_metadata.json">source_metadata.json</a> — provenance, vintages, and hashes</li>
           </ul>
@@ -393,17 +400,19 @@
 
   <footer class="site-footer">
     <p>What It Takes to Make It in Virginia &middot;
-      <a href="https://github.com/enonymous1/virginia-make-it-map" rel="noopener">Source</a> &middot;
-      Companion to the <a href="https://enonymous1.github.io/virginia-sales-tax-map/" rel="noopener">Virginia sales tax map</a></p>
+      <a href="https://github.com/enonymous1/virginia-make-it-map" target="_blank" rel="noopener noreferrer">Source<span class="visually-hidden"> (opens in new tab)</span></a> &middot;
+      Companion to the <a href="https://enonymous1.github.io/virginia-sales-tax-map/" target="_blank" rel="noopener noreferrer">Virginia sales tax map<span class="visually-hidden"> (opens in new tab)</span></a></p>
     <p>Code MIT licensed. EPI-derived data: Economic Policy Institute. 2026.
       Family Budget Calculator, licensed
-      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">CC BY-NC-SA 4.0</a>
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0<span class="visually-hidden"> (opens in new tab)</span></a>
       (Virginia subset; hourly and gap fields derived). This is a
       non-commercial site with no ads or paywall. ALICE data: United For
       ALICE / United Ways of Virginia. ACS and HUD data are public domain.</p>
+    <p>Descriptive only &mdash; not financial advice and not a
+      benefits-eligibility calculator.</p>
   </footer>
 
-  <script src="assets/js/theme-picker.js?v=20261211-01"></script>
-  <script src="assets/js/app.js?v=20261211-01"></script>
+  <script src="assets/js/theme-picker.js?v=20261211-02"></script>
+  <script src="assets/js/app.js?v=20261211-02"></script>
 </body>
 </html>

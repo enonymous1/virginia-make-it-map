@@ -95,3 +95,45 @@ def test_license_split_files():
     assert "CC BY-NC-SA 4.0" in index
     # No monetization hooks.
     assert "sponsors" not in index.lower()
+
+
+def test_alice_anchors_school_age_variant_match_csv():
+    # Anchors are the school-age ALICE rows (matching EPI child ages
+    # 4; 4 and 8), never the infant/preschool childcare variants,
+    # and cover only the 4 of 10 types ALICE publishes a match for.
+    state = {(r["budget_type"], r["household_type"]):
+             float(r["annual_total"])
+             for r in read_csv("alice_state_budgets.csv")}
+    payload = build_data.build()
+    anchors = payload["meta"]["alice_anchors"]
+    assert anchors == {
+        "1p0c": {"survival": state[("survival", "Single Adult")],
+                 "stability": state[("stability", "Single Adult")]},
+        "1p1c": {"survival": state[("survival", "One Adult One Child")]},
+        "2p0c": {"survival": state[("survival", "Two Adults")],
+                 "stability": state[("stability", "Two Adults")]},
+        "2p2c": {
+            "survival": state[("survival", "Two Adults Two Children")],
+            "stability": state[("stability",
+                                "Two Adults Two Children")]},
+    }
+    childcare = {state[("survival", "One Adult One Childcare")],
+                 state[("survival", "Two Adults Two Childcare")],
+                 state[("stability", "Two Adults Two Childcare")]}
+    used = {value for entry in anchors.values() for value in entry.values()}
+    assert not used & childcare
+    # The disagreement explainer's ALICE cells are the same anchors.
+    rows = payload["meta"]["mit_spotchecks"]["rows"]
+    assert rows[1]["cells"][:2] == [anchors["1p1c"]["survival"], None]
+    assert rows[2]["cells"][:2] == [anchors["2p2c"]["survival"],
+                                    anchors["2p2c"]["stability"]]
+    # Committed JSON carries the same anchors (not just a fresh build).
+    committed = json.loads((DATA / "site_data.json").read_text(
+        encoding="utf-8"))
+    assert committed["meta"]["alice_anchors"] == anchors
+    # The DOLI source link is the live payment-of-wage page named in
+    # the docs, not the dead minimum-wage-act URL.
+    urls = [s["url"] for s in committed["meta"]["sources"]]
+    assert ("https://doli.virginia.gov/programs/labor-law/"
+            "payment-of-wage/") in urls
+    assert not any("virginia-minimum-wage-act" in url for url in urls)

@@ -7,15 +7,15 @@
   <title>Page not found &middot; What It Takes to Make It in Virginia</title>
   <meta name="description" content="Interactive choropleth map of the income a household needs to cover the basics in all 133 Virginia counties and independent cities, by household type, with component breakdowns and open data.">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261211-01">
+  <link rel="icon" href="favicon.svg?v=20261211-02" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261211-02">
   <script>
     // Pre-paint theme resolution: runs before first paint so the page
     // never flashes the wrong theme. The stored values are the MODE
     // (light/dark/auto) and the PALETTE name, never the resolved
     // theme; missing or invalid stored values fall back to the
-    // project defaults below (init_project.py --mode/--palette
-    // rewrites them; a visitor's stored choice still wins). Keep
+    // project defaults below (Auto mode, Ocean palette; a
+    // visitor's stored choice still wins). Keep
     // this block identical on every page.
     (function () {
       var DEFAULT_MODE = "auto";
@@ -102,9 +102,11 @@
   </main>
 
   <footer class="site-footer">
-    <p>What It Takes to Make It in Virginia &middot; MIT licensed</p>
+    <p>What It Takes to Make It in Virginia &middot; Code MIT licensed;
+      EPI-derived data CC BY-NC-SA 4.0 (attribution on the home page).
+      Descriptive only &mdash; not financial advice.</p>
   </footer>
 
-  <script src="assets/js/theme-picker.js"></script>
+  <script src="assets/js/theme-picker.js?v=20261211-02"></script>
 </body>
 </html>

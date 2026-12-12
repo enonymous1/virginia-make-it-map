@@ -139,12 +139,14 @@ def test_pinned_action_versions():
     assert not re.search(r"deploy-pages@v[0-4][^0-9]", workflows)
 
 
-def test_dependabot_grouped_monthly_actions_only():
+def test_dependabot_grouped_monthly_actions_and_pip():
     text = read(".github/dependabot.yml")
     assert "package-ecosystem: github-actions" in text
-    assert "interval: monthly" in text
-    assert "groups:" in text
-    assert "package-ecosystem: pip" not in text
+    # requirements-dev.txt exists, so pip updates are covered too
+    # (grouped monthly, like Actions) — not Actions-only.
+    assert "package-ecosystem: pip" in text
+    assert text.count("interval: monthly") == 2
+    assert text.count("groups:") == 2
 
 
 def test_controls_and_map_layout_css():
@@ -186,9 +188,7 @@ def test_standard_screenshot_set():
     assert "screenshots/mobile.png" not in readme
 
 
-# Canonical palette table, shared with the Flask dashboard template.
-# Built so this file carries no template-identity strings for the
-# init scan to trip over in a generated copy.
+# Canonical palette table (token values in site.css).
 PALETTES = {
     "slate": {
         "light": ["#ffffff", "#f6f7f9", "#1a1d21", "#5b6470",
@@ -289,3 +289,62 @@ def test_readme_identity_badges_and_license_split():
         assert name.capitalize() in readme
         assert themes["light"][5] in readme
         assert themes["dark"][5] in readme
+
+
+def test_asset_cache_bust_version_consistent():
+    """Every local CSS/JS/favicon ref on both pages, and both JSON
+    fetch() URLs in app.js, carry the same ?v= cache-bust version."""
+    versions = set()
+    for page in ["index.html", "404.html"]:
+        refs = re.findall(
+            r'(?:href|src)="([^"]+\.(?:css|js|svg)(?:\?v=[^"]*)?)"',
+            read(page))
+        assert refs, page
+        for ref in refs:
+            assert "?v=" in ref, (page, ref)
+            versions.add(ref.split("?v=", 1)[1])
+    fetches = re.findall(r'fetch\("([^"]+)"\)', read("assets/js/app.js"))
+    assert len(fetches) == 2, fetches
+    for url in fetches:
+        assert url.endswith(".json?v=" + next(iter(versions))), url
+    assert len(versions) == 1, versions
+
+
+def test_hidden_attribute_always_wins():
+    css = read("assets/css/site.css")
+    assert "[hidden] { display: none !important; }" in css
+
+
+def test_external_links_open_new_tab_with_sr_note():
+    for page in ["index.html", "404.html"]:
+        text = read(page)
+        for tag in re.findall(r'<a [^>]*href="https?://[^"]*"[^>]*>', text):
+            assert 'target="_blank"' in tag, (page, tag)
+            assert 'rel="noopener noreferrer"' in tag, (page, tag)
+        assert text.count("(opens in new tab)") == len(
+            re.findall(r'<a [^>]*href="https?://', text)), page
+    js = read("assets/js/app.js")
+    assert 'target="_blank"' in js
+    assert "noopener noreferrer" in js
+    assert "(opens in new tab)" in js
+
+
+def test_deep_link_notice_and_pan_click_suppression():
+    assert 'id="deep-link-notice"' in read("index.html")
+    js = read("assets/js/app.js")
+    for marker in ["deep-link-notice", "suppressNextClick",
+                   "setPointerCapture", "notices.push"]:
+        assert marker in js, marker
+    # No leftover template-generator references in the shipped files.
+    for name in ["index.html", "404.html", "assets/js/theme-picker.js"]:
+        assert "init_project" not in read(name), name
+
+
+def test_freshness_disclaimer_and_wage_rise():
+    index = read("index.html")
+    assert "Data checked December 11, 2026" in index
+    assert "Asset Limited" in index
+    assert "American Community" in index
+    assert "rising to" in index and "$13.75 on January 1, 2027" in index
+    assert "not financial advice" in index
+    assert "CC BY-NC-SA 4.0" in read("404.html")

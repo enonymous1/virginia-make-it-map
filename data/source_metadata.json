@@ -5,6 +5,7 @@
     "name": "EPI Family Budget Calculator 2026 (County sheet, Virginia extract)",
     "url": "https://files.epi.org/uploads/fbc_data_2026.xlsx",
     "vintage": "2026 edition, 2025 dollars",
+    "edition_year": 2026,
     "retrieved_at": "2026-12-11",
     "upstream_file": "raw/fbc_data_2026.xlsx",
     "upstream_bytes": 7969195,
@@ -35,6 +36,21 @@
     ],
     "extract_file": "alice_state_budgets.csv",
     "extract_rows": 12,
+    "ckan": {
+      "dataset_id": "a0efb5e1-b659-4528-8239-d324a451922f",
+      "metadata_modified": "2026-10-08T13:12:13.457073",
+      "baseline_recorded_at": "2026-12-11",
+      "resources": [
+        {
+          "id": "3b32dc19-9acd-466b-9a7e-6ebe13f5670e",
+          "name": "Household Survival Budget 2024"
+        },
+        {
+          "id": "2ca80368-5a6e-40a4-af9c-d4af10e622a8",
+          "name": "Household Stability Budget 2024"
+        }
+      ]
+    },
     "license": "CKAN license not specified; republish state table with attribution to United For ALICE / United Ways of Virginia. ALICE is a registered trademark.",
     "notes": "State average only, NOT locality budgets. Components are MONTHLY dollars; monthly_total/annual_total/hourly as published. Hourly wage divides annual by 2000 h (not 2080) - normalize before comparing with EPI. savings is Stability-only; 0 for Survival rows. Household type labels verbatim as published ('One Adult One Childcare' = 1 adult + 1 child in childcare; 'Two Adults Two Childcare' = infant + preschooler). Home-based childcare basis."
   },
@@ -48,6 +64,21 @@
     "upstream_sha256": "c7b5cc33ca45af9176413e1346a70d9fa8ade7225f0d8ecf05c35bd6bf30f96d",
     "extract_file": "alice_county.csv",
     "extract_rows": 1332,
+    "ckan": {
+      "dataset_id": "ede27a93-1bc6-486d-87df-946429fb0581",
+      "metadata_modified": "2026-10-08T13:16:37.442788",
+      "baseline_recorded_at": "2026-12-11",
+      "resources": [
+        {
+          "id": "71b16495-45e9-4b86-bacb-df596880f197",
+          "name": "ALICE 2026 report"
+        },
+        {
+          "id": "0ddc8252-5c8c-49fa-8804-270feae0e305",
+          "name": "ALICE Data by County and Subcounty 2010-2024"
+        }
+      ]
+    },
     "license": "CKAN license not specified; republish counts with attribution to United For ALICE / United Ways of Virginia. County-level Survival/Stability BUDGETS are not in this file and were not extracted (permission pending).",
     "notes": "CKAN copy used. Justin's upload 2026_ALICE_-_Virginia_Data_Sheet.xlsx differs: 224856 B, sha256 6a30fe0cedddb4482e959633dce628bdf30980df1c6d3f476dbd9c930ee43479 vs CKAN 253332 B (same County content per audit; CKAN is canonical here). Subcounty sheet not extracted (v2 candidate). 2010/2012 include Bedford city (51515, dissolved 2013) = 134 rows those years; 133/yr from 2014. Thresholds are household-composition-weighted locality thresholds, NOT a fixed-household budget - show shares/counts, not threshold as required income. Early-year thresholds rounded to nearest $5000. ACS vintage mixes 1-year (>65k pop) and 5-year estimates."
   },
@@ -56,6 +87,7 @@
     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
     "also_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat",
     "vintage": "ACS 2024 5-year (2020-2024 pooled)",
+    "vintage_year": 2024,
     "retrieved_at": "2026-12-11",
     "upstream_files": [
       {
@@ -72,12 +104,13 @@
     "extract_file": "acs_context.csv",
     "extract_rows": 133,
     "license": "Public domain (U.S. Census Bureau).",
-    "notes": "Keyless table-based summary files, pipe-delimited, filtered GEO_ID 0500000US51xxx. B19013_E001/M001 = median household income + MOE; B25064_E001/M001 = median gross rent + MOE. MOEs are 90% confidence level per ACS convention. 5-year pooling lags turning points; display MOEs."
+    "notes": "Keyless table-based summary files, pipe-delimited, filtered GEO_ID 0500000US51xxx. B19013_E001/M001 = median household income + MOE; B25064_E001/M001 = median gross rent + MOE. MOEs are 90% confidence level per ACS convention. 5-year pooling lags turning points; display MOEs. Next-vintage probe: the 2025 5-year release was NOT published as of 2026-12-11 (Census statement 2026-12-04 targets January 2027; the 2025 data/ listing held only 1YRData/). Do not read the WAF 'Request Rejected' page served with HTTP 206 for the missing 2025 5-year .dat (the 2026 path answers the same way), or the 401 for the missing 5YRData/ directory, as publication; tools/check_updates.py requires the GEO_ID pipe header."
   },
   "hud": {
     "name": "HUD FY2026 Fair Market Rents (revised), via data.virginia.gov",
     "url": "https://data.virginia.gov/dataset/cbeb13b3-6051-47e7-a452-5c0f4cbfcc71/resource/67f7185e-aac9-4ece-9e42-63c316178f5f/download/fy26_fmrs_revised.xlsx",
     "vintage": "FY2026 (effective 2025-10-01)",
+    "fiscal_year": 2026,
     "retrieved_at": "2026-12-11",
     "upstream_file": "raw/fy26_fmrs_revised.xlsx",
     "upstream_bytes": 428043,
@@ -85,6 +118,29 @@
     "extract_file": "hud_fmr.csv",
     "extract_rows": 133,
     "upstream_rows": 4764,
+    "ckan": {
+      "dataset_id": "cbeb13b3-6051-47e7-a452-5c0f4cbfcc71",
+      "metadata_modified": "2026-10-08T13:15:41.747491",
+      "baseline_recorded_at": "2026-12-11",
+      "resources": [
+        {
+          "id": "67f7185e-aac9-4ece-9e42-63c316178f5f",
+          "name": "2026 Revised US Fair Market Rents by Number of Bedrooms"
+        },
+        {
+          "id": "625fbf21-3a93-4fb6-83d2-b4819c0c4ea0",
+          "name": "2026 Unadjusted Fair Market Rents by Number of Bedrooms"
+        },
+        {
+          "id": "82640f00-9cfe-4a3f-a11b-ad6f00e7eee4",
+          "name": "2026 Emergency Rental Assistance Program Fair Market Rents"
+        },
+        {
+          "id": "7bac0312-3db1-4899-9f3e-79e02649c86f",
+          "name": "2026 Small Area Fair Market Rents"
+        }
+      ]
+    },
     "license": "Federal data, public domain in practice (CKAN license not specified; HUD User is upstream source).",
     "notes": "Monthly gross rent incl. tenant-paid utilities, 40th percentile, 0-4BR. Virginia FIPS = first 5 digits of 10-digit fips field. Only 64 distinct HUD areas for 133 localities; 88 localities share an area - disclose shared areas, never a standalone choropleth without that disclosure."
   },
@@ -94,11 +150,58 @@
     "note": "County-level ALICE budgets are not included; permission requested 2026-12."
   },
   "minimum_wage": {
-    "name": "Virginia minimum wage",
+    "name": "Virginia minimum wage (DOLI payment-of-wage page)",
+    "url": "https://doli.virginia.gov/programs/labor-law/payment-of-wage/",
+    "vintage": "Rate in force from 2026-01-01; legislated schedule through 2028-01-01",
+    "retrieved_at": "2026-12-11",
+    "citation": "Va. Code 40.1-28.10",
+    "schedule": [
+      {
+        "effective_from": "2026-01-01",
+        "hourly": 12.77
+      },
+      {
+        "effective_from": "2027-01-01",
+        "hourly": 13.75
+      },
+      {
+        "effective_from": "2028-01-01",
+        "hourly": 15.0
+      }
+    ],
+    "displayed_hourly": 12.77,
     "hourly_2026": 12.77,
     "annual_2080h": 26562,
-    "citation": "Va. Code 40.1-28.10",
-    "url": "https://www.doli.virginia.gov/labor-law/virginia-minimum-wage-act/"
+    "license": "Public (Commonwealth of Virginia).",
+    "notes": "Schedule as stated on the DOLI payment-of-wage page retrieved 2026-12-11: $12.77/hour for the period 2026-01-01 until 2027-01-01, $13.75/hour beginning 2027-01-01, $15.00/hour beginning 2028-01-01. tools/check_updates.py parses that schedule and diffs it against this baseline, and flags when the rate in force no longer matches displayed_hourly (the headline rate the site states; update it with the January headline edit). The former /labor-law/virginia-minimum-wage-act/ URL returns 404; do not use it."
+  },
+  "boundaries": {
+    "name": "U.S. Census Bureau Cartographic Boundary Files 2025, Virginia county-equivalents (1:500,000), simplified for web display",
+    "url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_county_500k.zip",
+    "vintage": "2025 cartographic boundary file (cb_2025_us_county_500k)",
+    "retrieved_at": null,
+    "baseline_recorded_at": "2026-12-11",
+    "files": [
+      {
+        "file": "virginia-localities.geojson",
+        "bytes": 289042,
+        "sha256": "b50478b80235b6dfc32231cdd0fa2499592723c867491987b226f2a7b4c12a90",
+        "features": 133
+      },
+      {
+        "file": "map_paths.json",
+        "bytes": 110836,
+        "sha256": "c9bcf103a98218535a5d22440876bba73a8ad5af0975b54eed73bb517bb95fea"
+      },
+      {
+        "file": "localities.csv",
+        "bytes": 6084,
+        "sha256": "3bf558885516f9e53dac6e96ef7f204ae0d1fcdaf10057edb92ef45e8b9ba55f",
+        "rows": 133
+      }
+    ],
+    "license": "Public domain (U.S. Census Bureau).",
+    "notes": "Reused via the companion virginia-sales-tax-map; the geojson carries its own source/source_url fields naming cb_2025_us_county_500k. Original retrieval date was not recorded there, so retrieved_at is null rather than invented; hashes above pin the copies in this repo as of 2026-12-11. Boundaries are for statistical purposes and are not legal land descriptions."
   },
   "mit_spotchecks": {
     "name": "MIT Living Wage Calculator spot-checks",
