@@ -1,0 +1,48 @@
+Attribution and provenance for the data in this directory.
+See source_metadata.json for URLs, vintages, retrieval dates, and hashes.
+
+EPI Family Budget Calculator (primary layer)
+--------------------------------------------
+Economic Policy Institute. 2026. Family Budget Calculator.
+https://www.epi.org/resources/budget/
+
+epi_budgets.csv / epi_budgets.json are the Virginia subset of the EPI
+2026 Family Budget Calculator county file (2025 dollars), with hourly
+and gap fields derived by this project. Changes from the original:
+Virginia rows only; columns renamed; derived fields added. Licensed
+CC BY-NC-SA 4.0 (see LICENSE in this directory), per EPI's published
+terms for non-commercial use with attribution. This site is
+non-commercial: no ads, paywall, or sponsor solicitation.
+
+United For ALICE (state anchors + county hardship layer)
+--------------------------------------------------------
+United For ALICE / United Ways of Virginia, State of ALICE in Virginia
+(2026 report, 2024 data), via Virginia Open Data (data.virginia.gov).
+alice_state_budgets.csv and alice_county.csv republish the state
+Household Survival/Stability budget tables and county
+poverty/ALICE/above-threshold counts with attribution. County-level
+ALICE budget tables are NOT included (permission requested).
+
+U.S. Census Bureau, American Community Survey (context)
+-------------------------------------------------------
+ACS 2024 5-year estimates, tables B19013 (median household income)
+and B25064 (median gross rent), with margins of error. Public domain.
+
+U.S. Department of Housing and Urban Development (context)
+----------------------------------------------------------
+FY2026 Fair Market Rents via Virginia Open Data. Public domain.
+FMRs are set by HUD rent area, not per locality; 88 of Virginia's
+133 localities share an area with at least one other locality.
+
+MIT Living Wage Calculator (spot-checks only)
+--------------------------------------------
+Living wage data sourced from the Living Wage Institute via
+https://livingwage.mit.edu — a small number of named localities in
+the methodology explainer only, within the Institute's published
+10-location citation allowance. No MIT dataset is included.
+
+Boundaries
+----------
+virginia-localities.geojson and map_paths.json are reused from the
+companion virginia-sales-tax-map project (Census county-equivalent
+boundaries), same author.
