@@ -23,6 +23,10 @@ jobs:
         run: python -m pytest
       - name: Lint Python tools and tests
         run: ruff check --no-cache tools/ tests/
+      - name: Validate data
+        run: python tools/validate_data.py
+      - name: Check generated data is in sync
+        run: python tools/build_data.py --check
       - name: Site checks
         run: python tools/check_site.py
       - name: Build staging smoke test
@@ -32,3 +36,5 @@ jobs:
           node-version: "24"
       - name: JavaScript syntax check
         run: node --check assets/js/theme-picker.js
+      - name: App JavaScript syntax check
+        run: node --check assets/js/app.js

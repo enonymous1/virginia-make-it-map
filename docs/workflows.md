@@ -17,8 +17,11 @@ Reusable workflow (`workflow_call`) called by CI and by the Pages
 validate job, so the checks exist in exactly one place. Steps:
 checkout, set up Python 3.12, install pytest and the pinned ruff,
 run pytest, lint `tools/` and `tests/` with ruff, run
-`tools/check_site.py`, smoke-test `tools/build_site.py`, set up
-Node 24, and syntax-check the theme picker JavaScript.
+`tools/validate_data.py` (build-failing data guards),
+`tools/build_data.py --check` (generated JSON in sync),
+`tools/check_site.py` (including the first-load payload budget),
+smoke-test `tools/build_site.py`, set up Node 24, and syntax-check
+the theme picker and app JavaScript.
 
 ### Pages — `.github/workflows/pages.yml`
 
@@ -40,6 +43,36 @@ commit.)
 The repo's Pages source must be set to **GitHub Actions** in
 Settings → Pages.
 
+### Check data updates — `.github/workflows/check-data-updates.yml`
+
+Monthly (3rd) plus manual dispatch. Runs
+`tools/check_updates.py`, which probes the EPI workbook hash,
+ALICE/HUD CKAN metadata, the ACS summary-file directory, and the
+Virginia DOLI minimum-wage page against
+`data/source_metadata.json`. It never edits data: detected
+changes or probe failures open or update one tracking issue
+(stable title, searched first) pointing at the refresh runbook
+in `docs/updating-data.md`.
+
+### Check external links — `.github/workflows/check-links.yml`
+
+Monthly (17th) plus manual dispatch. Runs `tools/check_links.py`
+over `index.html`, `README.md`, and `docs/*.md`. Bot-blocked
+hosts on the documented allowlist (data.virginia.gov,
+www.epi.org, www.unitedforalice.org, livingwage.mit.edu) report
+as "blocked — verify by hand," not breakage. Broken links open or
+update one tracking issue.
+
+### Release — `.github/workflows/release.yml`
+
+Runs on `v*.*.*` tags. The verify job checks the tag against the
+newest `CHANGELOG.md` heading and re-runs the full gate
+(ruff, pytest, data validation, generated-data sync, JS syntax);
+the release job then publishes a source zip (`git archive`) plus
+`SHA256SUMS.txt` as a GitHub Release. Tags with a suffix
+(`v1.0.0-rc.1`) are pre-releases — cut the rc first to prove the
+workflow, then the real tag on the same commit.
+
 ### Dependabot — `.github/dependabot.yml`
 
 Grouped monthly updates for GitHub Actions only. There is no pip
@@ -56,6 +89,7 @@ only; add one (grouped monthly) if a dependency ever lands.
 | `actions/configure-pages@v6` | GitHub | https://github.com/actions/configure-pages | Read the repo's Pages configuration and prepare the build job for a Pages deployment. |
 | `actions/upload-pages-artifact@v5` | GitHub | https://github.com/actions/upload-pages-artifact | Package a directory (`_site/` here) as the `github-pages` artifact for the deploy job. Bump together with deploy-pages. |
 | `actions/deploy-pages@v5` | GitHub | https://github.com/actions/deploy-pages | Deploy the uploaded `github-pages` artifact to GitHub Pages. Bump together with upload-pages-artifact. |
+| `softprops/action-gh-release@v3` | softprops (community) | https://github.com/softprops/action-gh-release | Create the GitHub Release and attach the source zip + checksums in the release workflow. |
 
 Version policy: major-version pins, bumped as Dependabot grouped
 monthly PRs. `upload-pages-artifact` and `deploy-pages` always

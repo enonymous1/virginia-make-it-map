@@ -35,11 +35,11 @@ def test_both_pages_carry_theme_picker():
         assert 'aria-label="Palette"' in text
         assert text.count('class="palette-swatches"') == 5
         assert text.count('class="palette-swatch"') == 15
-        # Auto + Slate are the markup defaults.
+        # Auto + Ocean are the markup defaults.
         assert 'data-theme-mode="auto"' in text
-        assert 'data-palette="slate"' in text
+        assert 'data-palette="ocean"' in text
         assert 'aria-checked="true" data-theme-option="auto"' in text
-        assert 'aria-checked="true" data-palette-option="slate"' in text
+        assert 'aria-checked="true" data-palette-option="ocean"' in text
 
 
 def test_prepaint_script_stores_mode_not_resolved_theme():
@@ -49,7 +49,7 @@ def test_prepaint_script_stores_mode_not_resolved_theme():
         assert "data-theme-mode" in text
         assert "data-palette" in text
         assert 'var DEFAULT_MODE = "auto";' in text
-        assert 'var DEFAULT_PALETTE = "slate";' in text
+        assert 'var DEFAULT_PALETTE = "ocean";' in text
         assert "prefers-color-scheme: dark" in text
 
 
@@ -60,7 +60,7 @@ def test_theme_js_helpers_and_keyboard():
         "normalizePalette",
         "resolveThemeMode",
         'var DEFAULT_MODE = "auto";',
-        'var DEFAULT_PALETTE = "slate";',
+        'var DEFAULT_PALETTE = "ocean";',
         "localStorage.setItem",
         "ArrowDown",
         "ArrowUp",
@@ -90,10 +90,10 @@ def test_theme_js_pure_helpers_in_node():
         "assert.strictEqual(t.resolveThemeMode('light', true), 'light');"
         "assert.strictEqual(t.resolveThemeMode('dark', false), 'dark');"
         "assert.strictEqual(t.normalizePalette('ocean'), 'ocean');"
-        "assert.strictEqual(t.normalizePalette('bogus'), 'slate');"
-        "assert.strictEqual(t.normalizePalette(null), 'slate');"
+        "assert.strictEqual(t.normalizePalette('bogus'), 'ocean');"
+        "assert.strictEqual(t.normalizePalette(null), 'ocean');"
         "assert.strictEqual(t.DEFAULT_MODE, 'auto');"
-        "assert.strictEqual(t.DEFAULT_PALETTE, 'slate');"
+        "assert.strictEqual(t.DEFAULT_PALETTE, 'ocean');"
         "assert.strictEqual(t.PALETTES.length, 5);"
     )
     result = subprocess.run(
@@ -147,21 +147,18 @@ def test_dependabot_grouped_monthly_actions_only():
     assert "package-ecosystem: pip" not in text
 
 
-def test_hero_actions_flex_and_mobile_stack():
-    assert 'class="hero-actions"' in read("index.html")
+def test_controls_and_map_layout_css():
+    index = read("index.html")
+    for element_id in ("household-select", "metric-select",
+                       "locality-search", "va-map", "detail-card",
+                       "compare-table"):
+        assert f'id="{element_id}"' in index, element_id
     css = read("assets/css/site.css")
-    assert ".hero-actions {" in css
-    assert "display: flex" in css
-    assert "flex-wrap: wrap" in css
-    assert "gap: 0.6rem" in css
-    # Equal heights: both buttons carry a 1px border.
-    assert "border: 1px solid transparent" in css
-    assert "margin-right: 0.6rem" not in css
-    # Narrow screens: stacked, full-width buttons.
-    assert "@media (max-width: 30rem)" in css
-    assert "flex-direction: column" in css
-    assert ".hero-actions .button {" in css
-    assert "width: 100%" in css
+    assert ".map-detail-grid {" in css
+    assert "--ramp-1:" in css and "--ramp-7:" in css
+    assert "scrollbar-gutter: stable" in css
+    assert "@media (prefers-reduced-motion: reduce)" in css
+    assert "@media print" in css
 
 
 def test_standard_screenshot_set():
@@ -275,17 +272,18 @@ def test_palette_token_blocks_canonical_and_aa():
                 assert ratio >= 4.5, (name, theme, fg, bg, round(ratio, 2))
 
 
-def test_readme_presents_template_identity():
-    slug = "enonymous1" + "/" + "static-pages-template"
+def test_readme_identity_badges_and_license_split():
     readme = read("README.md")
-    assert readme.startswith("# " + "static-pages-template" + "\n")
+    assert readme.startswith("# What It Takes to Make It in Virginia\n")
+    slug = "enonymous1/virginia-make-it-map"
     assert f"github.com/{slug}/actions/workflows/ci.yml/badge.svg" in readme
     assert f"github.com/{slug}/actions/workflows/pages.yml/badge.svg" in readme
-    assert "https://" + "enonymous1" + ".github.io/" + \
-        "static-pages-template/" in readme
-    # No placeholder tokens left in the README to break the badges.
+    assert "https://enonymous1.github.io/virginia-make-it-map/" in readme
     assert not re.search(r"__[A-Z][A-Z_]*__", readme)
-    # Themes section lists every palette with both accent hexes.
+    assert "static-pages-template" not in readme
+    # License split is stated up front, with EPI attribution.
+    assert "CC BY-NC-SA 4.0" in readme
+    assert "Economic Policy Institute. 2026. Family Budget Calculator" in readme
     assert "## Themes" in readme
     for name, themes in PALETTES.items():
         assert name.capitalize() in readme

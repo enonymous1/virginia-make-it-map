@@ -5,7 +5,7 @@
 # on a change that has nothing to do with it.
 [project]
 name = "virginia-make-it-map"
-version = "0.1.0"
+version = "1.0.0"
 description = "Interactive choropleth map of the income a household needs to cover the basics in all 133 Virginia counties and independent cities, by household type, with component breakdowns and open data."
 requires-python = ">=3.12"
 dependencies = []

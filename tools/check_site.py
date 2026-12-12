@@ -18,6 +18,7 @@ Usage (single line, PowerShell-safe):
 from __future__ import annotations
 
 import argparse
+import gzip
 import re
 import sys
 from pathlib import Path
@@ -30,6 +31,20 @@ REQUIRED_FILES = [
     "sitemap.xml",
     "assets/css/site.css",
     "assets/js/theme-picker.js",
+    "assets/js/app.js",
+    "assets/og-image.png",
+    "data/site_data.json",
+    "data/map_paths.json",
+    "data/epi_budgets.csv",
+    "data/LICENSE",
+    "data/NOTICE",
+    "data/source_metadata.json",
+    ".github/workflows/check-data-updates.yml",
+    ".github/workflows/check-links.yml",
+    ".github/workflows/release.yml",
+    "docs/data-sources.md",
+    "docs/methodology.md",
+    "docs/updating-data.md",
     ".github/workflows/ci.yml",
     ".github/workflows/check.yml",
     ".github/workflows/pages.yml",
@@ -54,6 +69,7 @@ EXPECTED_ACTIONS = [
     "actions/configure-pages@v6",
     "actions/upload-pages-artifact@v5",
     "actions/deploy-pages@v5",
+    "softprops/action-gh-release@v3",
 ]
 
 
@@ -174,6 +190,27 @@ def check_workflows(root: Path, errors: list[str]) -> None:
             errors.append(f"workflows: expected pinned action {action!r} not found")
 
 
+# First-load payload budget (gzip bytes): index + CSS + JS + the two
+# JSON payloads. Measured 101,649 B at v1.0.0; budget is that plus
+# ~10% headroom. Raising it requires a stated reason in the commit.
+PAYLOAD_FILES = ["index.html", "assets/css/site.css", "assets/js/app.js",
+                 "assets/js/theme-picker.js", "data/site_data.json",
+                 "data/map_paths.json"]
+PAYLOAD_BUDGET_GZIP = 112 * 1024
+
+
+def check_payload(root: Path, errors: list[str]) -> None:
+    total = 0
+    for name in PAYLOAD_FILES:
+        path = root / name
+        if path.is_file():
+            total += len(gzip.compress(path.read_bytes()))
+    if total > PAYLOAD_BUDGET_GZIP:
+        errors.append(
+            f"payload budget: {total} gzip bytes exceeds "
+            f"{PAYLOAD_BUDGET_GZIP} (see PAYLOAD_BUDGET_GZIP)")
+
+
 def check(root: Path) -> list[str]:
     errors: list[str] = []
     for name in REQUIRED_FILES:
@@ -181,6 +218,7 @@ def check(root: Path) -> list[str]:
             errors.append(f"missing required file: {name}")
     check_pages(root, errors)
     check_workflows(root, errors)
+    check_payload(root, errors)
     return errors
 
 
