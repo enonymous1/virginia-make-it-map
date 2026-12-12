@@ -1,0 +1,134 @@
+fips,locality,hud_area_code,hud_area_name,fmr_0br,fmr_1br,fmr_2br,fmr_3br,fmr_4br
+51001,Accomack County,NCNTY51001N51001,"Accomack County, VA",740,856,1054,1367,1549
+51003,Albemarle County,METRO16820M16820,"Charlottesville, VA MSA",1421,1602,1824,2218,2731
+51005,Alleghany County,NCNTY51005N51005,"Alleghany County-Clifton Forge city-Covington city, VA HUD Nonmet",773,778,914,1259,1358
+51007,Amelia County,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51009,Amherst County,METRO31340M31340,"Lynchburg, VA MSA",1027,1033,1187,1635,1750
+51011,Appomattox County,METRO31340M31340,"Lynchburg, VA MSA",1027,1033,1187,1635,1750
+51013,Arlington County,METRO47900M47900,"Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area",1953,2015,2246,2835,3332
+51015,Augusta County,METRO44420M44420,"Staunton-Stuarts Draft, VA MSA",1088,1095,1261,1734,1941
+51017,Bath County,NCNTY51017N51017,"Bath County, VA",796,801,977,1171,1528
+51019,Bedford County,METRO31340M31340,"Lynchburg, VA MSA",1027,1033,1187,1635,1750
+51021,Bland County,NCNTY51021N51021,"Bland County, VA",745,749,914,1271,1429
+51023,Botetourt County,METRO40220M40220,"Roanoke, VA HUD Metro FMR Area",1004,1053,1254,1743,2104
+51025,Brunswick County,NCNTY51025N51025,"Brunswick County, VA",745,749,914,1271,1389
+51027,Buchanan County,NCNTY51027N51027,"Buchanan County, VA",792,834,914,1271,1494
+51029,Buckingham County,NCNTY51029N51029,"Buckingham County, VA",830,875,959,1266,1419
+51031,Campbell County,METRO31340M31340,"Lynchburg, VA MSA",1027,1033,1187,1635,1750
+51033,Caroline County,NCNTY51033N51033,"Caroline County, VA",859,1021,1246,1733,2090
+51035,Carroll County,NCNTY51035N51035,"Carroll County-Galax city, VA HUD Nonmetro FMR Area",765,770,914,1271,1481
+51036,Charles City County,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51037,Charlotte County,NCNTY51037N51037,"Charlotte County, VA",692,697,914,1146,1533
+51041,Chesterfield County,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51043,Clarke County,METRO47900M47900,"Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area",1953,2015,2246,2835,3332
+51045,Craig County,METRO40220M40220,"Roanoke, VA HUD Metro FMR Area",1004,1053,1254,1743,2104
+51047,Culpeper County,METRO47900N51047,"Culpeper County, VA HUD Metro FMR Area",1149,1170,1423,1978,2007
+51049,Cumberland County,NCNTY51049N51049,"Cumberland County, VA",812,817,997,1195,1673
+51051,Dickenson County,NCNTY51051N51051,"Dickenson County, VA",745,749,914,1096,1346
+51053,Dinwiddie County,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51057,Essex County,NCNTY51057N51057,"Essex County, VA",907,912,1113,1341,1556
+51059,Fairfax County,METRO47900M47900,"Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area",1953,2015,2246,2835,3332
+51061,Fauquier County,METRO47900M47900,"Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area",1953,2015,2246,2835,3332
+51063,Floyd County,METRO13980N51063,"Floyd County, VA HUD Metro FMR Area",830,834,1094,1312,1448
+51065,Fluvanna County,METRO16820M16820,"Charlottesville, VA MSA",1421,1602,1824,2218,2731
+51067,Franklin County,METRO40220N51067,"Franklin County, VA HUD Metro FMR Area",771,861,944,1313,1584
+51069,Frederick County,METRO49020M49020,"Winchester, VA-WV MSA",1133,1255,1573,1965,2639
+51071,Giles County,METRO13980N51071,"Giles County, VA HUD Metro FMR Area",746,898,984,1180,1651
+51073,Gloucester County,METRO47260M47260,"Virginia Beach-Norfolk-Newport News, VA-NC HUD Metro FMR Area",1492,1512,1713,2376,2797
+51075,Goochland County,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51077,Grayson County,NCNTY51077N51077,"Grayson County, VA",792,834,914,1241,1252
+51079,Greene County,METRO16820M16820,"Charlottesville, VA MSA",1421,1602,1824,2218,2731
+51081,Greensville County,NCNTY51081N51081,"Greensville County-Emporia city, VA HUD Nonmetro FMR Area",764,769,1001,1392,1679
+51083,Halifax County,NCNTY51083N51083,"Halifax County, VA",792,827,914,1167,1340
+51085,Hanover County,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51087,Henrico County,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51089,Henry County,NCNTY51089N51089,"Henry County-Martinsville city, VA HUD Nonmetro FMR Area",749,753,914,1096,1282
+51091,Highland County,NCNTY51091N51091,"Highland County, VA",745,749,914,1233,1429
+51093,Isle of Wight County,METRO47260M47260,"Virginia Beach-Norfolk-Newport News, VA-NC HUD Metro FMR Area",1492,1512,1713,2376,2797
+51095,James City County,METRO47260M47260,"Virginia Beach-Norfolk-Newport News, VA-NC HUD Metro FMR Area",1492,1512,1713,2376,2797
+51097,King and Queen County,METRO40060M51097,"King and Queen County, VA HUD Metro FMR Area",1089,1139,1250,1536,1929
+51099,King George County,NCNTY51099N51099,"King George County, VA",1182,1211,1469,2043,2464
+51101,King William County,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51103,Lancaster County,NCNTY51103N51103,"Lancaster County, VA",857,862,1052,1463,1765
+51105,Lee County,NCNTY51105N51105,"Lee County, VA",693,697,914,1226,1429
+51107,Loudoun County,METRO47900M47900,"Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area",1953,2015,2246,2835,3332
+51109,Louisa County,NCNTY51109N51109,"Louisa County, VA",1080,1138,1247,1734,1950
+51111,Lunenburg County,NCNTY51111N51111,"Lunenburg County, VA",692,697,914,1127,1254
+51113,Madison County,NCNTY51113N51113,"Madison County, VA",923,971,1066,1483,1667
+51115,Mathews County,METRO47260M47260,"Virginia Beach-Norfolk-Newport News, VA-NC HUD Metro FMR Area",1492,1512,1713,2376,2797
+51117,Mecklenburg County,NCNTY51117N51117,"Mecklenburg County, VA",719,724,950,1224,1258
+51119,Middlesex County,NCNTY51119N51119,"Middlesex County, VA",1052,1058,1291,1548,2018
+51121,Montgomery County,METRO13980M13980,"Blacksburg-Christiansburg-Radford, VA HUD Metro FMR Area",910,993,1271,1706,2132
+51125,Nelson County,METRO16820M16820,"Charlottesville, VA MSA",1421,1602,1824,2218,2731
+51127,New Kent County,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51131,Northampton County,NCNTY51131N51131,"Northampton County, VA",719,723,949,1320,1592
+51133,Northumberland County,NCNTY51133N51133,"Northumberland County, VA",1066,1073,1309,1569,2047
+51135,Nottoway County,NCNTY51135N51135,"Nottoway County, VA",738,743,975,1356,1587
+51137,Orange County,NCNTY51137N51137,"Orange County, VA",1005,1012,1234,1716,1929
+51139,Page County,NCNTY51139N51139,"Page County, VA",800,811,924,1157,1550
+51141,Patrick County,NCNTY51141N51141,"Patrick County, VA",758,763,914,1146,1429
+51143,Pittsylvania County,NCNTY51143N51143,"Pittsylvania County-Danville city, VA HUD Nonmetro FMR Area",630,738,914,1263,1415
+51145,Powhatan County,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51147,Prince Edward County,NCNTY51147N51147,"Prince Edward County, VA",916,922,1094,1312,1448
+51149,Prince George County,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51153,Prince William County,METRO47900M47900,"Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area",1953,2015,2246,2835,3332
+51155,Pulaski County,METRO13980N51155,"Pulaski County, VA HUD Metro FMR Area",699,840,921,1252,1545
+51157,Rappahannock County,METRO47900N51157,"Rappahannock County, VA HUD Metro FMR Area",1198,1254,1375,1649,2307
+51159,Richmond County,NCNTY51159N51159,"Richmond County, VA",876,882,1157,1464,1825
+51161,Roanoke County,METRO40220M40220,"Roanoke, VA HUD Metro FMR Area",1004,1053,1254,1743,2104
+51163,Rockbridge County,NCNTY51163N51163,"Rockbridge County-Buena Vista city-Lexington city, VA HUD Nonmetr",870,917,1005,1398,1686
+51165,Rockingham County,METRO25500M25500,"Harrisonburg, VA MSA",1050,1057,1322,1801,2125
+51167,Russell County,NCNTY51167N51167,"Russell County, VA",744,748,914,1156,1377
+51169,Scott County,METRO28700M28700,"Kingsport-Bristol, TN-VA MSA",720,818,1044,1338,1464
+51171,Shenandoah County,NCNTY51171N51171,"Shenandoah County, VA",849,855,1091,1394,1523
+51173,Smyth County,NCNTY51173N51173,"Smyth County, VA",642,753,914,1191,1429
+51175,Southampton County,NCNTY51175N51175,"Southampton County-Franklin city, VA HUD Nonmetro FMR Area",811,817,1051,1346,1764
+51177,Spotsylvania County,METRO47900M47900,"Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area",1953,2015,2246,2835,3332
+51179,Stafford County,METRO47900M47900,"Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area",1953,2015,2246,2835,3332
+51181,Surry County,METRO47260N51181,"Surry County, VA HUD Metro FMR Area",905,920,1039,1445,1743
+51183,Sussex County,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51185,Tazewell County,NCNTY51185N51185,"Tazewell County, VA",727,732,914,1096,1252
+51187,Warren County,METRO47900MM8820,"Warren County, VA HUD Metro FMR Area",953,1002,1315,1754,2206
+51191,Washington County,METRO28700M28700,"Kingsport-Bristol, TN-VA MSA",720,818,1044,1338,1464
+51193,Westmoreland County,NCNTY51193N51193,"Westmoreland County, VA",973,979,1194,1658,1810
+51195,Wise County,NCNTY51195N51195,"Wise County-Norton city, VA HUD Nonmetro FMR Area",692,697,914,1205,1429
+51197,Wythe County,NCNTY51197N51197,"Wythe County, VA",758,762,914,1212,1533
+51199,York County,METRO47260M47260,"Virginia Beach-Norfolk-Newport News, VA-NC HUD Metro FMR Area",1492,1512,1713,2376,2797
+51510,Alexandria City,METRO47900M47900,"Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area",1953,2015,2246,2835,3332
+51520,Bristol City,METRO28700M28700,"Kingsport-Bristol, TN-VA MSA",720,818,1044,1338,1464
+51530,Buena Vista City,NCNTY51163N51163,"Rockbridge County-Buena Vista city-Lexington city, VA HUD Nonmetr",870,917,1005,1398,1686
+51540,Charlottesville City,METRO16820M16820,"Charlottesville, VA MSA",1421,1602,1824,2218,2731
+51550,Chesapeake City,METRO47260M47260,"Virginia Beach-Norfolk-Newport News, VA-NC HUD Metro FMR Area",1492,1512,1713,2376,2797
+51570,Colonial Heights City,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51580,Covington City,NCNTY51005N51005,"Alleghany County-Clifton Forge city-Covington city, VA HUD Nonmet",773,778,914,1259,1358
+51590,Danville City,NCNTY51143N51143,"Pittsylvania County-Danville city, VA HUD Nonmetro FMR Area",630,738,914,1263,1415
+51595,Emporia City,NCNTY51081N51081,"Greensville County-Emporia city, VA HUD Nonmetro FMR Area",764,769,1001,1392,1679
+51600,Fairfax City,METRO47900M47900,"Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area",1953,2015,2246,2835,3332
+51610,Falls Church City,METRO47900M47900,"Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area",1953,2015,2246,2835,3332
+51620,Franklin City,NCNTY51175N51175,"Southampton County-Franklin city, VA HUD Nonmetro FMR Area",811,817,1051,1346,1764
+51630,Fredericksburg City,METRO47900M47900,"Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area",1953,2015,2246,2835,3332
+51640,Galax City,NCNTY51035N51035,"Carroll County-Galax city, VA HUD Nonmetro FMR Area",765,770,914,1271,1481
+51650,Hampton City,METRO47260M47260,"Virginia Beach-Norfolk-Newport News, VA-NC HUD Metro FMR Area",1492,1512,1713,2376,2797
+51660,Harrisonburg City,METRO25500M25500,"Harrisonburg, VA MSA",1050,1057,1322,1801,2125
+51670,Hopewell City,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51678,Lexington City,NCNTY51163N51163,"Rockbridge County-Buena Vista city-Lexington city, VA HUD Nonmetr",870,917,1005,1398,1686
+51680,Lynchburg City,METRO31340M31340,"Lynchburg, VA MSA",1027,1033,1187,1635,1750
+51683,Manassas City,METRO47900M47900,"Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area",1953,2015,2246,2835,3332
+51685,Manassas Park City,METRO47900M47900,"Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area",1953,2015,2246,2835,3332
+51690,Martinsville City,NCNTY51089N51089,"Henry County-Martinsville city, VA HUD Nonmetro FMR Area",749,753,914,1096,1282
+51700,Newport News City,METRO47260M47260,"Virginia Beach-Norfolk-Newport News, VA-NC HUD Metro FMR Area",1492,1512,1713,2376,2797
+51710,Norfolk City,METRO47260M47260,"Virginia Beach-Norfolk-Newport News, VA-NC HUD Metro FMR Area",1492,1512,1713,2376,2797
+51720,Norton City,NCNTY51195N51195,"Wise County-Norton city, VA HUD Nonmetro FMR Area",692,697,914,1205,1429
+51730,Petersburg City,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51735,Poquoson City,METRO47260M47260,"Virginia Beach-Norfolk-Newport News, VA-NC HUD Metro FMR Area",1492,1512,1713,2376,2797
+51740,Portsmouth City,METRO47260M47260,"Virginia Beach-Norfolk-Newport News, VA-NC HUD Metro FMR Area",1492,1512,1713,2376,2797
+51750,Radford City,METRO13980M13980,"Blacksburg-Christiansburg-Radford, VA HUD Metro FMR Area",910,993,1271,1706,2132
+51760,Richmond City,METRO40060M40060,"Richmond, VA HUD Metro FMR Area",1442,1507,1655,2072,2553
+51770,Roanoke City,METRO40220M40220,"Roanoke, VA HUD Metro FMR Area",1004,1053,1254,1743,2104
+51775,Salem City,METRO40220M40220,"Roanoke, VA HUD Metro FMR Area",1004,1053,1254,1743,2104
+51790,Staunton City,METRO44420M44420,"Staunton-Stuarts Draft, VA MSA",1088,1095,1261,1734,1941
+51800,Suffolk City,METRO47260M47260,"Virginia Beach-Norfolk-Newport News, VA-NC HUD Metro FMR Area",1492,1512,1713,2376,2797
+51810,Virginia Beach City,METRO47260M47260,"Virginia Beach-Norfolk-Newport News, VA-NC HUD Metro FMR Area",1492,1512,1713,2376,2797
+51820,Waynesboro City,METRO44420M44420,"Staunton-Stuarts Draft, VA MSA",1088,1095,1261,1734,1941
+51830,Williamsburg City,METRO47260M47260,"Virginia Beach-Norfolk-Newport News, VA-NC HUD Metro FMR Area",1492,1512,1713,2376,2797
+51840,Winchester City,METRO49020M49020,"Winchester, VA-WV MSA",1133,1255,1573,1965,2639

@@ -1,0 +1,13 @@
+budget_type,household_type,housing,child_care,food,transportation,health_care,technology,miscellaneous,savings,taxes,monthly_total,annual_total,hourly_wage_as_published
+survival,Single Adult,1182,0,486,362,196,102,233,0,422,2983,35796,17.90
+survival,One Adult One Child,1213,404,822,459,478,102,348,0,439,4265,51180,25.59
+survival,One Adult One Childcare,1213,1077,737,452,478,102,406,0,602,5067,60804,30.40
+survival,Two Adults,1213,0,891,538,478,136,326,0,489,4071,48852,24.43
+survival,Two Adults Two Children,1432,808,1494,814,735,136,542,0,635,6596,79152,39.58
+survival,Two Adults Two Childcare,1432,2156,1318,798,735,136,658,0,958,8191,98292,49.15
+survival,Single Senior,1182,0,448,302,492,102,253,0,476,3255,39060,19.53
+survival,Two Seniors,1213,0,821,420,984,136,357,0,770,4701,56412,28.21
+stability,Single Adult,1515,0,752,899,214,102,348,348,745,4923,59076,29.54
+stability,Two Adults,1790,0,1401,1101,514,136,494,494,943,6873,82476,41.24
+stability,Two Adults Two Children,1837,671,2542,1445,806,136,744,744,1206,10131,121572,60.79
+stability,Two Adults Two Childcare,1837,2344,2164,1430,806,136,872,872,1580,12041,144492,72.25

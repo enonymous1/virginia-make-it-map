@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 SITE_FILES = ["index.html", "404.html", "favicon.svg", "robots.txt", "sitemap.xml"]
-SITE_DIRS = ["assets"]
+SITE_DIRS = ["assets", "data"]
 
 
 def repo_root() -> Path:

@@ -11,7 +11,7 @@
   <meta property="og:description" content="Interactive choropleth map of the income a household needs to cover the basics in all 133 Virginia counties and independent cities, by household type, with component breakdowns and open data.">
   <meta property="og:url" content="https://enonymous1.github.io/virginia-make-it-map/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261211-01">
   <script>
     // Pre-paint theme resolution: runs before first paint so the page
     // never flashes the wrong theme. The stored values are the MODE
@@ -42,17 +42,22 @@
       document.documentElement.setAttribute("data-palette", palette);
     })();
   </script>
+  <meta property="og:image" content="https://enonymous1.github.io/virginia-make-it-map/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+  <a class="skip-link" href="#map-section">Skip to map</a>
   <header class="site-header">
     <a class="brand" href="index.html">What It Takes to Make It in Virginia</a>
     <nav class="site-nav" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#features">Features</a>
+      <a href="#map-section">Map</a>
+      <a href="#compare-section">Compare</a>
+      <a href="#explainers">Methodology</a>
+      <a href="https://enonymous1.github.io/virginia-sales-tax-map/" rel="noopener">Sales tax map</a>
     </nav>
     <div class="theme-picker" data-theme-picker>
       <button type="button" class="theme-picker-button" data-theme-picker-button
-              aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto, Slate palette">
+              aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto, Ocean palette">
         <span class="theme-icon theme-icon-light" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
         <span class="theme-icon theme-icon-dark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
         <span class="theme-icon theme-icon-auto" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span>
@@ -75,11 +80,11 @@
         </div>
         <div class="theme-menu-group" role="group" aria-label="Palette">
           <p class="theme-menu-label" aria-hidden="true">Palette</p>
-          <button type="button" role="menuitemradio" aria-checked="true" data-palette-option="slate">
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="slate">
             <span class="palette-swatches" aria-hidden="true"><span class="palette-swatch" style="--swatch-light:#ffffff;--swatch-dark:#12161b"></span><span class="palette-swatch" style="--swatch-light:#f6f7f9;--swatch-dark:#1b2129"></span><span class="palette-swatch" style="--swatch-light:#0b5cad;--swatch-dark:#4da3e8"></span></span>
             Slate <span class="theme-check" aria-hidden="true">&#10003;</span>
           </button>
-          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="ocean">
+          <button type="button" role="menuitemradio" aria-checked="true" data-palette-option="ocean">
             <span class="palette-swatches" aria-hidden="true"><span class="palette-swatch" style="--swatch-light:#f7fbfc;--swatch-dark:#0a1a20"></span><span class="palette-swatch" style="--swatch-light:#e8f3f5;--swatch-dark:#12262e"></span><span class="palette-swatch" style="--swatch-light:#0e7490;--swatch-dark:#38bdf8"></span></span>
             Ocean <span class="theme-check" aria-hidden="true">&#10003;</span>
           </button>
@@ -98,57 +103,307 @@
         </div>
       </div>
     </div>
+  
   </header>
 
   <main>
     <section class="hero">
-      <h1>What It Takes to Make It in Virginia</h1>
-      <p class="lede">Interactive choropleth map of the income a household needs to cover the basics in all 133 Virginia counties and independent cities, by household type, with component breakdowns and open data.</p>
-      <p class="hero-actions">
-        <a class="button" href="#features">See what it does</a>
-        <a class="button button-secondary" href="https://github.com/enonymous1/virginia-make-it-map">View on GitHub</a>
-      </p>
+      <h1>What does it take to make it in Virginia?</h1>
+      <p class="lede">The gross income a household needs to cover the basics —
+        housing, food, childcare, transportation, health care, other
+        necessities, and taxes — in each of Virginia's 133 counties and
+        independent cities, and how that compares with what people there
+        actually earn.</p>
+      <p class="standard-line">Map layer: <strong>EPI &ldquo;modest yet adequate&rdquo;
+        budget, 2025 dollars</strong> (Economic Policy Institute Family Budget
+        Calculator, 2026 edition). Children are ages 4 and 8 in the two-child
+        budgets — no infant care. Two-adult households assume both adults
+        work. No savings. <a href="#methodology">Methodology and caveats</a>.</p>
+      <div class="stat-strip" id="stat-strip" aria-label="Statewide summary"></div>
     </section>
 
-    <section id="about" class="section">
-      <h2>About</h2>
-      <p>
-        Replace this placeholder copy with what the project is, who it is
-        for, and why it exists. Keep the first screen honest: one sentence
-        of purpose beats a paragraph of adjectives.
-      </p>
-    </section>
+    <section id="map-section" class="section" aria-labelledby="map-heading">
+      <h2 id="map-heading" class="visually-hidden">Map</h2>
+      <div class="controls" role="group" aria-label="Map controls">
+        <label class="control">
+          <span>Household</span>
+          <select id="household-select"></select>
+        </label>
+        <label class="control">
+          <span>Map shows</span>
+          <select id="metric-select">
+            <option value="required">Required income (EPI budget)</option>
+            <option value="gap">Gap vs median household income</option>
+            <option value="alice">Share below ALICE Threshold</option>
+          </select>
+        </label>
+        <div class="control search-control">
+          <label for="locality-search">Find a locality</label>
+          <div class="combobox">
+            <input id="locality-search" type="text" role="combobox"
+                   aria-expanded="false" aria-controls="search-listbox"
+                   aria-autocomplete="list" autocomplete="off"
+                   placeholder="Type a county or city name">
+            <ul id="search-listbox" role="listbox" hidden></ul>
+          </div>
+        </div>
+      </div>
+      <p class="assumption-line" id="assumption-line"></p>
+      <p class="metric-definition" id="metric-definition"></p>
 
-    <section id="features" class="section">
-      <h2>Features</h2>
-      <div class="card-grid">
-        <article class="card">
-          <h3>Light / Dark / Auto, five palettes</h3>
-          <p>The theme picker in the header follows your system by default,
-             offers five accessible color palettes to preview in
-             either mode, remembers an explicit pick, and never
-             flashes on load.</p>
-        </article>
-        <article class="card">
-          <h3>Static and dependency-free</h3>
-          <p>Plain HTML, CSS, and JavaScript. The Python tools are
-             standard-library only, so there is nothing to install to
-             build or check the site.</p>
-        </article>
-        <article class="card">
-          <h3>Deployed by GitHub Pages</h3>
-          <p>Validate, build, and deploy run as separate workflow jobs,
-             and only the staged site files are published.</p>
+      <div class="map-detail-grid">
+        <div class="map-card">
+          <div class="map-toolbar">
+            <div class="legend" id="legend" aria-label="Map legend"></div>
+            <div class="zoom-controls" role="group" aria-label="Map zoom">
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+              <button type="button" id="zoom-reset">Reset</button>
+            </div>
+          </div>
+          <div class="map-wrap" id="map-wrap">
+            <svg id="va-map" viewBox="0 0 960 510" role="group"
+                 aria-label="Choropleth map of Virginia localities"></svg>
+            <div class="map-tooltip" id="map-tooltip" hidden></div>
+          </div>
+          <p class="map-hint">Click a locality, or Tab to it and press Enter.
+            Plain scroll moves the page; Ctrl+scroll or pinch zooms the map.
+            Drag to pan when zoomed.</p>
+          <details class="locality-index">
+            <summary>All 133 localities (A&ndash;Z)</summary>
+            <div id="locality-index" class="index-grid"></div>
+          </details>
+        </div>
+
+        <article class="detail-card" id="detail-card" aria-labelledby="detail-name">
+          <p class="detail-placeholder" id="detail-placeholder">
+            Select a locality on the map, in search, or in the A&ndash;Z index
+            to see its budget breakdown.</p>
+          <div id="detail-body" hidden>
+            <h3 id="detail-name"></h3>
+            <p class="detail-sub" id="detail-sub"></p>
+            <p class="detail-headline"><span id="detail-total"></span>
+              <span class="detail-hourly" id="detail-hourly"></span></p>
+            <div class="stack-bar" id="stack-bar" role="img" aria-label=""></div>
+            <table class="component-table" id="component-table">
+              <caption class="visually-hidden">Budget components</caption>
+              <tbody></tbody>
+            </table>
+            <h4>Against local incomes</h4>
+            <div class="income-scale" id="income-scale"></div>
+            <ul class="detail-facts" id="detail-facts"></ul>
+            <p class="detail-actions">
+              <button type="button" id="compare-add">Compare this locality</button>
+            </p>
+          </div>
+          <p class="visually-hidden" role="status" id="detail-live"></p>
         </article>
       </div>
+    </section>
+
+    <section id="compare-section" class="section" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Compare two localities</h2>
+      <div class="controls">
+        <label class="control"><span>First</span>
+          <select id="compare-a"></select></label>
+        <label class="control"><span>Second</span>
+          <select id="compare-b"></select></label>
+      </div>
+      <div class="table-scroll">
+        <table class="compare-table" id="compare-table">
+          <caption id="compare-caption"></caption>
+          <thead></thead><tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="explainers" class="section" aria-labelledby="explainers-heading">
+      <h2 id="explainers-heading">Definitions, methodology, and sources</h2>
+      <div class="accordion-tools">
+        <button type="button" id="expand-all">Expand all</button>
+        <button type="button" id="collapse-all">Collapse all</button>
+      </div>
+
+      <details class="explainer" id="how-to-read">
+        <summary>How to read this map</summary>
+        <div class="explainer-body">
+          <p>Each locality is colored by the selected measure for the selected
+            household. Color breaks are <strong>fixed across household
+            types</strong>, so switching households visibly re-colors the state
+            instead of quietly rescaling — a family of four really does need
+            roughly double a single adult. Colors are therefore not a ranking
+            within one household type; use the detail panel's rank for that.</p>
+          <p>The three measures answer different questions.
+            <strong>Required income</strong> is the EPI budget itself.
+            <strong>Gap vs median household income</strong> subtracts the ACS
+            median household income: negative (pale) means the median
+            household earns more than the budget; positive (dark) means even
+            the median falls short — most common for larger households in
+            lower-income localities. <strong>Share below ALICE
+            Threshold</strong> is not a budget at all: it is the share of
+            households United For ALICE estimates earn too little to cover
+            basics where they live (2024).</p>
+          <p>Display values are rounded to the nearest $100 a year and $0.25
+            an hour. Exact values are in the downloadable data.</p>
+        </div>
+      </details>
+
+      <details class="explainer" id="disagreement">
+        <summary>Why do ALICE, EPI, and MIT disagree?</summary>
+        <div class="explainer-body">
+          <p>Because they define &ldquo;making it&rdquo; differently, price
+            childcare differently, and use different years. ALICE's Household
+            <em>Survival</em> Budget is bare-bones (home-based childcare, no
+            savings); its <em>Stability</em> Budget adds savings and a higher
+            standard. EPI's &ldquo;modest yet adequate&rdquo; budget sits
+            conceptually between them but prices transportation and taxes
+            higher, so in expensive localities EPI can exceed ALICE Stability.
+            MIT's living wage is a third model again. None is &ldquo;the&rdquo;
+            survival income; this site labels every number with its source
+            and standard instead of ranking them.</p>
+          <div class="table-scroll">
+          <table class="data-table" id="disagreement-table">
+            <caption>Required gross annual income by model. ALICE is the
+              Virginia state average (2024 dollars; county budgets are not
+              published in bulk). MIT figures are spot-checks for four
+              localities. EPI is 2025 dollars.</caption>
+            <thead><tr><th>Household</th><th>ALICE Survival (VA avg)</th>
+              <th>ALICE Stability (VA avg)</th><th>EPI Spotsylvania</th>
+              <th>MIT Spotsylvania</th><th>EPI Arlington</th>
+              <th>MIT Arlington</th><th>EPI Tazewell</th><th>MIT Tazewell</th>
+              <th>EPI Danville city</th><th>MIT Danville city</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          </div>
+          <p class="source-note">Living wage data sourced from the Living Wage
+            Institute via <a href="https://livingwage.mit.edu" rel="noopener">livingwage.mit.edu</a>
+            (updated February 15, 2026; hourly wage &times; 2,080 hours, two
+            earners for the two-adult row). Shown for four localities within
+            the Institute's citation allowance; a license request for wider
+            use is planned. ALICE county-level budgets would be added as a
+            true second tier if United Ways of Virginia grants data access.</p>
+        </div>
+      </details>
+
+      <details class="explainer" id="definitions">
+        <summary>Definitions</summary>
+        <div class="explainer-body">
+          <dl>
+            <dt>EPI budget (required income)</dt>
+            <dd>Gross annual income a household needs to cover the EPI Family
+              Budget Calculator's seven components in that locality, 2025
+              dollars. &ldquo;Modest yet adequate&rdquo;: no savings, no
+              infant care, both adults working in two-adult households,
+              unsubsidized health coverage.</dd>
+            <dt>Hourly equivalent</dt>
+            <dd>Annual total divided by 2,080 hours (40 hours &times; 52
+              weeks). For two-adult households the per-earner figure assumes
+              both earn the same.</dd>
+            <dt>Gap vs median household income</dt>
+            <dd>EPI total minus the ACS 2024 5-year median household income
+              (all household sizes — a context line, not a like-for-like
+              household). The median's margin of error is shown in the
+              detail panel.</dd>
+            <dt>Minimum-wage comparison</dt>
+            <dd>Virginia minimum wage is $12.77/hour in 2026
+              (Va. Code &sect; 40.1-28.10), or $26,562 a year full-time.
+              &ldquo;Minimum-wage jobs needed&rdquo; divides the budget by
+              that annual figure.</dd>
+            <dt>ALICE Threshold share</dt>
+            <dd>Share of households below the ALICE Threshold (in poverty or
+              ALICE — Asset Limited, Income Constrained, Employed) in 2024.
+              The underlying county threshold is weighted by each locality's
+              actual household mix, so it is not a budget for any one
+              household type and is not shown as a dollar figure here.</dd>
+            <dt>HUD Fair Market Rent (FMR)</dt>
+            <dd>HUD's estimate of the 40th-percentile gross rent (rent plus
+              tenant-paid utilities) for a rent area. FMRs are set by area,
+              not locality: only 64 distinct areas cover Virginia's 133
+              localities, and 88 localities share an area — Spotsylvania and
+              Arlington, for example, have identical FMRs. Shown as housing
+              context only.</dd>
+            <dt>Child delta</dt>
+            <dd>How much the EPI total rises when the same adults add one
+              more child (at EPI's fixed ages) in that locality.</dd>
+          </dl>
+        </div>
+      </details>
+
+      <details class="explainer" id="methodology">
+        <summary>Methodology and assumptions</summary>
+        <div class="explainer-body">
+          <p><strong>Primary layer.</strong> EPI Family Budget Calculator,
+            2026 edition, 2025 dollars, all 133 Virginia county-equivalents
+            &times; 10 household types. Components: housing (FY2025 HUD Fair
+            Market Rents, ACS-ratio-adjusted within metro areas), food (USDA
+            Low-Cost Food Plan with a county meal-gap multiplier), childcare
+            (National Database of Childcare Prices, inflated to 2025 dollars;
+            center-based in metros, family care elsewhere), transportation
+            (Center for Neighborhood Technology index, work and essential
+            trips), health care (lowest-cost unsubsidized ACA bronze premium
+            plus typical out-of-pocket costs; no employer coverage), other
+            necessities (a share of food plus housing from consumer-expenditure
+            data), and taxes (TAXSIM, tax year 2023; federal, state, and half
+            of payroll tax; no local or sales taxes). Known lags are EPI's,
+            disclosed here rather than adjusted silently.</p>
+          <p><strong>What EPI leaves out.</strong> Infant and toddler care
+            (the youngest child priced is 4 — families with babies pay
+            materially more), savings and debt repayment, and Virginia's
+            local personal-property tax on vehicles. Two-adult households
+            assume both adults work; there is no one-earner variant.</p>
+          <p><strong>ALICE layers.</strong> State Survival/Stability budgets
+            (2024) are reference anchors, not locality figures; ALICE divides
+            by 2,000 hours for its published hourly wages, so hourly figures
+            here are normalized to 2,080 when shown beside EPI. County
+            hardship shares are 2024 counts from United For ALICE via
+            Virginia Open Data.</p>
+          <p><strong>Context layers.</strong> ACS 2024 5-year medians pool
+            2020&ndash;2024 and lag turning points; margins of error are
+            displayed. HUD FY2026 FMRs are area-level (see Definitions).</p>
+          <p><strong>Derived fields</strong> (hourly equivalent, gaps, child
+            delta, ranks, component shares) are computed by this project
+            from the published totals; formulas are in the repository's
+            methodology doc and recomputed in tests. No number on this page
+            is hand-typed from a source table except the four MIT
+            spot-checks, which are dated and cited.</p>
+          <p>This site is descriptive, not financial advice and not a
+            benefits-eligibility calculator.</p>
+        </div>
+      </details>
+
+      <details class="explainer" id="sources">
+        <summary>Data sources, provenance, and downloads</summary>
+        <div class="explainer-body">
+          <ul id="source-list"></ul>
+          <h3>Download the data</h3>
+          <ul>
+            <li><a href="data/epi_budgets.csv">epi_budgets.csv</a> — EPI budgets, 133 localities &times; 10 household types (CC BY-NC-SA 4.0)</li>
+            <li><a href="data/alice_county.csv">alice_county.csv</a> — ALICE county hardship counts, 2010&ndash;2024</li>
+            <li><a href="data/alice_state_budgets.csv">alice_state_budgets.csv</a> — ALICE Virginia state Survival/Stability budgets</li>
+            <li><a href="data/acs_context.csv">acs_context.csv</a> — ACS median household income and gross rent with margins of error</li>
+            <li><a href="data/hud_fmr.csv">hud_fmr.csv</a> — HUD FY2026 Fair Market Rents by locality</li>
+            <li><a href="data/localities.csv">localities.csv</a> — the 133 localities, FIPS codes, and slugs</li>
+            <li><a href="data/virginia-localities.geojson">virginia-localities.geojson</a> — boundaries</li>
+            <li><a href="data/source_metadata.json">source_metadata.json</a> — provenance, vintages, and hashes</li>
+          </ul>
+        </div>
+      </details>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>What It Takes to Make It in Virginia &middot; MIT licensed &middot;
-       <a href="https://github.com/enonymous1/virginia-make-it-map">Source</a></p>
+    <p>What It Takes to Make It in Virginia &middot;
+      <a href="https://github.com/enonymous1/virginia-make-it-map" rel="noopener">Source</a> &middot;
+      Companion to the <a href="https://enonymous1.github.io/virginia-sales-tax-map/" rel="noopener">Virginia sales tax map</a></p>
+    <p>Code MIT licensed. EPI-derived data: Economic Policy Institute. 2026.
+      Family Budget Calculator, licensed
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">CC BY-NC-SA 4.0</a>
+      (Virginia subset; hourly and gap fields derived). This is a
+      non-commercial site with no ads or paywall. ALICE data: United For
+      ALICE / United Ways of Virginia. ACS and HUD data are public domain.</p>
   </footer>
 
-  <script src="assets/js/theme-picker.js"></script>
+  <script src="assets/js/theme-picker.js?v=20261211-01"></script>
+  <script src="assets/js/app.js?v=20261211-01"></script>
 </body>
 </html>

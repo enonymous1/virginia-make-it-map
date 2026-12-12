@@ -1,0 +1,116 @@
+{
+  "generated": "2026-12-11",
+  "note": "Provenance for canonical CSVs in data/. Upstream raw files are not committed; hashes pin the exact downloads the extracts came from.",
+  "epi": {
+    "name": "EPI Family Budget Calculator 2026 (County sheet, Virginia extract)",
+    "url": "https://files.epi.org/uploads/fbc_data_2026.xlsx",
+    "vintage": "2026 edition, 2025 dollars",
+    "retrieved_at": "2026-12-11",
+    "upstream_file": "raw/fbc_data_2026.xlsx",
+    "upstream_bytes": 7969195,
+    "upstream_sha256": "eda46303451a8e0d1f1a60f268d7192933cbb463a939583cff6b38242bd62dc6",
+    "extract_file": "epi_budgets.csv",
+    "extract_rows": 1330,
+    "upstream_rows": "31430 county rows (3143 county-equivalents x 10 family types) + 6730 metro rows (not extracted)",
+    "license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); attribution: Economic Policy Institute. 2026. Family Budget Calculator. Non-commercial use only; do not relicense under MIT.",
+    "notes": "Annual block only. Column mapping: Housing->housing, Childcare->childcare, Food->food, Transportation->transportation, Healthcare->health_care, 'Other Necessities '->other_necessities, Taxes->taxes, Total->total. Locality names canonicalized from tax-map rates.csv (EPI writes 'Danville city', canonical 'Danville City'). Children aged 4/8/12/16 by count, no infant care; both adults working in 2-adult types; no savings. Embedded lags: housing FY2025 FMR ACS-adjusted, childcare 2022 NDCP inflated, food Low-Cost Plan x 2023 meal-gap multiplier, health unsubsidized ACA bronze, taxes TAXSIM tax-year 2023, no local taxes. EPI median_family_income deliberately not extracted (family != household). National workbook not for commit; Virginia extract only."
+  },
+  "alice_state": {
+    "name": "ALICE Household Survival + Stability Budgets, Virginia state level 2024",
+    "url": "https://data.virginia.gov/dataset/a0efb5e1-b659-4528-8239-d324a451922f/resource/3b32dc19-9acd-466b-9a7e-6ebe13f5670e/download/household-survival-budget-virginia-2024.xlsx",
+    "also_url": "https://data.virginia.gov/dataset/a0efb5e1-b659-4528-8239-d324a451922f/resource/2ca80368-5a6e-40a4-af9c-d4af10e622a8/download/household-stability-budget-virginia-2024.xlsx",
+    "vintage": "2024 (2024 dollars)",
+    "retrieved_at": "2026-12-11",
+    "upstream_files": [
+      {
+        "upstream_file": "raw/household-survival-budget-virginia-2024.xlsx",
+        "upstream_bytes": 6080,
+        "upstream_sha256": "0cc319a84e117df5e6382af86ee37bdd64f5d22301570b49bd8cd2d5aa598ab2"
+      },
+      {
+        "upstream_file": "raw/household-stability-budget-virginia-2024.xlsx",
+        "upstream_bytes": 5711,
+        "upstream_sha256": "c35cf05c15ddb593e3920b89ee9180247379c858a4eff18745b80cf42439d6de"
+      }
+    ],
+    "extract_file": "alice_state_budgets.csv",
+    "extract_rows": 12,
+    "license": "CKAN license not specified; republish state table with attribution to United For ALICE / United Ways of Virginia. ALICE is a registered trademark.",
+    "notes": "State average only, NOT locality budgets. Components are MONTHLY dollars; monthly_total/annual_total/hourly as published. Hourly wage divides annual by 2000 h (not 2080) - normalize before comparing with EPI. savings is Stability-only; 0 for Survival rows. Household type labels verbatim as published ('One Adult One Childcare' = 1 adult + 1 child in childcare; 'Two Adults Two Childcare' = infant + preschooler). Home-based childcare basis."
+  },
+  "alice_county_hardship": {
+    "name": "ALICE Data by County and Subcounty, Virginia 2010-2024 (County sheet)",
+    "url": "https://data.virginia.gov/dataset/ede27a93-1bc6-486d-87df-946429fb0581/resource/0ddc8252-5c8c-49fa-8804-270feae0e305/download/2026-alice-virginia-data-sheet-2.xlsx",
+    "vintage": "2026 release, data years 2010-2024 (2010, 2012, 2014, 2016, 2018, 2019, 2021-2024)",
+    "retrieved_at": "2026-12-11",
+    "upstream_file": "raw/2026-alice-virginia-data-sheet-2.xlsx",
+    "upstream_bytes": 253332,
+    "upstream_sha256": "c7b5cc33ca45af9176413e1346a70d9fa8ade7225f0d8ecf05c35bd6bf30f96d",
+    "extract_file": "alice_county.csv",
+    "extract_rows": 1332,
+    "license": "CKAN license not specified; republish counts with attribution to United For ALICE / United Ways of Virginia. County-level Survival/Stability BUDGETS are not in this file and were not extracted (permission pending).",
+    "notes": "CKAN copy used. Justin's upload 2026_ALICE_-_Virginia_Data_Sheet.xlsx differs: 224856 B, sha256 6a30fe0cedddb4482e959633dce628bdf30980df1c6d3f476dbd9c930ee43479 vs CKAN 253332 B (same County content per audit; CKAN is canonical here). Subcounty sheet not extracted (v2 candidate). 2010/2012 include Bedford city (51515, dissolved 2013) = 134 rows those years; 133/yr from 2014. Thresholds are household-composition-weighted locality thresholds, NOT a fixed-household budget - show shares/counts, not threshold as required income. Early-year thresholds rounded to nearest $5000. ACS vintage mixes 1-year (>65k pop) and 5-year estimates."
+  },
+  "acs": {
+    "name": "ACS 2024 5-year table-based summary files B19013 + B25064",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+    "also_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat",
+    "vintage": "ACS 2024 5-year (2020-2024 pooled)",
+    "retrieved_at": "2026-12-11",
+    "upstream_files": [
+      {
+        "upstream_file": "raw/acsdt5y2024-b19013.dat",
+        "upstream_bytes": 17917916,
+        "upstream_sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229"
+      },
+      {
+        "upstream_file": "raw/acsdt5y2024-b25064.dat",
+        "upstream_bytes": 17272062,
+        "upstream_sha256": "b36e6dc1fcef36b8b307d31b37517b64c80d8b9c70d48c9b1894242860f42eb0"
+      }
+    ],
+    "extract_file": "acs_context.csv",
+    "extract_rows": 133,
+    "license": "Public domain (U.S. Census Bureau).",
+    "notes": "Keyless table-based summary files, pipe-delimited, filtered GEO_ID 0500000US51xxx. B19013_E001/M001 = median household income + MOE; B25064_E001/M001 = median gross rent + MOE. MOEs are 90% confidence level per ACS convention. 5-year pooling lags turning points; display MOEs."
+  },
+  "hud": {
+    "name": "HUD FY2026 Fair Market Rents (revised), via data.virginia.gov",
+    "url": "https://data.virginia.gov/dataset/cbeb13b3-6051-47e7-a452-5c0f4cbfcc71/resource/67f7185e-aac9-4ece-9e42-63c316178f5f/download/fy26_fmrs_revised.xlsx",
+    "vintage": "FY2026 (effective 2025-10-01)",
+    "retrieved_at": "2026-12-11",
+    "upstream_file": "raw/fy26_fmrs_revised.xlsx",
+    "upstream_bytes": 428043,
+    "upstream_sha256": "be2a5488ab0650877d3ac7b4a5674879a25e3123ccc0fb45f76ebeae0231058b",
+    "extract_file": "hud_fmr.csv",
+    "extract_rows": 133,
+    "upstream_rows": 4764,
+    "license": "Federal data, public domain in practice (CKAN license not specified; HUD User is upstream source).",
+    "notes": "Monthly gross rent incl. tenant-paid utilities, 40th percentile, 0-4BR. Virginia FIPS = first 5 digits of 10-digit fips field. Only 64 distinct HUD areas for 133 localities; 88 localities share an area - disclose shared areas, never a standalone choropleth without that disclosure."
+  },
+  "alice": {
+    "state_budgets": "alice_state",
+    "county_hardship": "alice_county",
+    "note": "County-level ALICE budgets are not included; permission requested 2026-12."
+  },
+  "minimum_wage": {
+    "name": "Virginia minimum wage",
+    "hourly_2026": 12.77,
+    "annual_2080h": 26562,
+    "citation": "Va. Code 40.1-28.10",
+    "url": "https://www.doli.virginia.gov/labor-law/virginia-minimum-wage-act/"
+  },
+  "mit_spotchecks": {
+    "name": "MIT Living Wage Calculator spot-checks",
+    "url": "https://livingwage.mit.edu",
+    "updated": "2026-02-15",
+    "collected": "2026-12-11",
+    "localities": [
+      "Spotsylvania County",
+      "Arlington County",
+      "Tazewell County",
+      "Danville City"
+    ],
+    "license": "Within Living Wage Institute <=10-location citation allowance; no dataset included."
+  }
+}
