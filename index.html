@@ -10,8 +10,8 @@
   <meta property="og:title" content="What It Takes to Make It in Virginia">
   <meta property="og:description" content="Interactive choropleth map of the income a household needs to cover the basics in all 133 Virginia counties and independent cities, by household type, with component breakdowns and open data.">
   <meta property="og:url" content="https://enonymous1.github.io/virginia-make-it-map/">
-  <link rel="icon" href="favicon.svg?v=20261211-02" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261211-02">
+  <link rel="icon" href="favicon.svg?v=20261211-03" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261211-03">
   <script>
     // Pre-paint theme resolution: runs before first paint so the page
     // never flashes the wrong theme. The stored values are the MODE
@@ -49,10 +49,12 @@
   <a class="skip-link" href="#map-section">Skip to map</a>
   <header class="site-header">
     <a class="brand" href="index.html">What It Takes to Make It in Virginia</a>
-    <nav class="site-nav" aria-label="Primary">
+    <nav class="site-nav" aria-label="Page sections">
       <a href="#map-section">Map</a>
+      <a href="#detail-card">Locality</a>
       <a href="#compare-section">Compare</a>
       <a href="#explainers">Methodology</a>
+      <a href="#sources">Sources</a>
       <a href="https://enonymous1.github.io/virginia-sales-tax-map/" target="_blank" rel="noopener noreferrer">Sales tax map<span class="visually-hidden"> (opens in new tab)</span></a>
     </nav>
     <div class="theme-picker" data-theme-picker>
@@ -109,101 +111,155 @@
   <main>
     <section class="hero">
       <h1>What does it take to make it in Virginia?</h1>
-      <p class="lede">The gross income a household needs to cover the basics —
-        housing, food, childcare, transportation, health care, other
-        necessities, and taxes — in each of Virginia's 133 counties and
-        independent cities, and how that compares with what people there
-        actually earn.</p>
-      <p class="standard-line">Map layer: <strong>EPI &ldquo;modest yet adequate&rdquo;
-        budget, 2025 dollars</strong> (Economic Policy Institute Family Budget
-        Calculator, 2026 edition). Children are ages 4 and 8 in the two-child
-        budgets — no infant care. Two-adult households assume both adults
-        work. No savings. <a href="#methodology">Methodology and caveats</a>.</p>
-      <p class="freshness-line">Data checked December 11, 2026. Vintages:
-        EPI budgets in 2025 dollars (2026 edition); ALICE (Asset Limited,
-        Income Constrained, Employed) 2024; ACS (American Community
-        Survey) 2024 5-year; HUD Fair Market Rents FY2026.</p>
-      <div class="stat-strip" id="stat-strip" aria-label="Statewide summary"></div>
+      <p class="lede">The gross income a household needs to cover the basics
+        in each of Virginia's 133 counties and independent cities — and how
+        that compares with what people there actually earn.</p>
+      <p class="standard-line">Map layer: <strong>EPI &ldquo;modest yet
+        adequate&rdquo; budget, 2025 dollars</strong> (Economic Policy
+        Institute, 2026 edition). No infant care, no savings; both adults
+        work. <a href="#methodology">Methodology and caveats</a>.</p>
+      <p class="freshness-line">Data checked December 11, 2026 &middot;
+        EPI 2025 dollars &middot; ALICE 2024 &middot; ACS 2024 5-year
+        &middot; HUD FY2026. Descriptive only &mdash; not financial
+        advice.</p>
     </section>
 
     <section id="map-section" class="section" aria-labelledby="map-heading">
       <h2 id="map-heading" class="visually-hidden">Map</h2>
       <p id="deep-link-notice" class="deep-link-notice" role="status" hidden></p>
-      <div class="controls" role="group" aria-label="Map controls">
-        <label class="control">
-          <span>Household</span>
-          <select id="household-select"></select>
-        </label>
-        <label class="control">
-          <span>Map shows</span>
-          <select id="metric-select">
-            <option value="required">Required income</option>
-            <option value="gap">Gap vs median income</option>
-            <option value="alice">Share below ALICE Threshold</option>
-          </select>
-        </label>
-        <div class="control search-control">
-          <label for="locality-search">Find a locality</label>
-          <div class="combobox">
-            <input id="locality-search" type="text" role="combobox"
-                   aria-expanded="false" aria-controls="search-listbox"
-                   aria-autocomplete="list" autocomplete="off"
-                   placeholder="Type a county or city name">
-            <ul id="search-listbox" role="listbox" hidden></ul>
-          </div>
-        </div>
-      </div>
-      <p class="assumption-line" id="assumption-line"></p>
-      <p class="metric-definition" id="metric-definition"></p>
-
-      <div class="map-detail-grid">
-        <div class="map-card">
-          <div class="map-toolbar">
-            <div class="legend" id="legend" aria-label="Map legend"></div>
-            <div class="zoom-controls" role="group" aria-label="Map zoom">
-              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-              <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
-              <button type="button" id="zoom-reset">Reset</button>
+      <div class="map-card">
+        <div class="controls" role="group" aria-label="Map controls">
+          <label class="control">
+            <span>Household</span>
+            <select id="household-select"></select>
+          </label>
+          <label class="control">
+            <span>Map shows</span>
+            <select id="metric-select">
+              <option value="required">Required income</option>
+              <option value="gap">Gap vs median income</option>
+              <option value="alice">Share below ALICE Threshold</option>
+            </select>
+          </label>
+          <div class="control search-control">
+            <label for="locality-search">Find a locality</label>
+            <div class="combobox">
+              <input id="locality-search" type="text" role="combobox"
+                     aria-expanded="false" aria-controls="search-listbox"
+                     aria-autocomplete="list" autocomplete="off"
+                     placeholder="Type a county or city name">
+              <ul id="search-listbox" role="listbox" hidden></ul>
             </div>
           </div>
-          <div class="map-wrap" id="map-wrap">
-            <svg id="va-map" viewBox="0 0 960 510" role="group"
-                 aria-label="Choropleth map of Virginia localities"></svg>
-            <div class="map-tooltip" id="map-tooltip" hidden></div>
-          </div>
-          <p class="map-hint">Click a locality, or Tab to it and press Enter.
-            Plain scroll moves the page; Ctrl+scroll or pinch zooms the map.
-            Drag to pan when zoomed.</p>
-          <details class="locality-index">
-            <summary>All 133 localities (A&ndash;Z)</summary>
-            <div id="locality-index" class="index-grid"></div>
-          </details>
         </div>
+        <p class="assumption-line" id="assumption-line"></p>
+        <p class="metric-definition" id="metric-definition"></p>
+        <div class="map-toolbar">
+          <div class="legend" id="legend" aria-label="Map legend"></div>
+          <div class="zoom-controls" role="group" aria-label="Map zoom">
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+            <button type="button" id="zoom-reset">Reset</button>
+          </div>
+        </div>
+        <div class="map-wrap" id="map-wrap">
+          <svg id="va-map" viewBox="0 0 960 510" role="group"
+               aria-label="Choropleth map of Virginia localities"></svg>
+          <div class="map-tooltip" id="map-tooltip" hidden></div>
+        </div>
+        <p class="map-hint">Click a locality, or Tab to it and press Enter.
+          Plain scroll moves the page; Ctrl+scroll or pinch zooms the map.
+          Drag to pan when zoomed.</p>
+        <details class="locality-index">
+          <summary>All 133 localities (A&ndash;Z)</summary>
+          <div id="locality-index" class="index-grid"></div>
+        </details>
+        <p class="cite-line">Budgets: <a href="https://www.epi.org/resources/budget/" target="_blank" rel="noopener noreferrer">EPI Family Budget Calculator, 2026 edition<span class="visually-hidden"> (opens in new tab)</span></a>
+          (2025 dollars). Hardship layer: <a href="https://www.unitedforalice.org/the-cost-of-basics/virginia" target="_blank" rel="noopener noreferrer">United For ALICE, Virginia 2024<span class="visually-hidden"> (opens in new tab)</span></a>.
+          Boundaries: U.S. Census Bureau county-equivalents.</p>
+      </div>
 
-        <article class="detail-card" id="detail-card" aria-labelledby="detail-name">
-          <p class="detail-placeholder" id="detail-placeholder">
-            Select a locality on the map, in search, or in the A&ndash;Z index
-            to see its budget breakdown.</p>
-          <div id="detail-body" hidden>
-            <h3 id="detail-name"></h3>
-            <p class="detail-sub" id="detail-sub"></p>
+      <article class="detail-card" id="detail-card" aria-labelledby="detail-name">
+        <div id="detail-placeholder">
+          <h3 id="detail-placeholder-heading">Pick a locality</h3>
+          <p class="detail-sub">Select a county or city on the map, in
+            search, or in the A&ndash;Z index. This card fills with its
+            required income, the seven-part budget, how it stacks up
+            against local earnings, and what adding a child costs there.
+            Until then, the statewide picture for the selected
+            household:</p>
+          <div class="stat-strip" id="stat-strip" aria-label="Statewide summary"></div>
+        </div>
+        <div id="detail-body" hidden>
+          <div class="detail-head">
+            <div>
+              <h3 id="detail-name" tabindex="-1"></h3>
+              <p class="detail-sub" id="detail-sub"></p>
+            </div>
             <p class="detail-headline"><span id="detail-total"></span>
               <span class="detail-hourly" id="detail-hourly"></span></p>
-            <div class="stack-bar" id="stack-bar" role="img" aria-label=""></div>
-            <table class="component-table" id="component-table">
-              <caption class="visually-hidden">Budget components</caption>
-              <tbody></tbody>
-            </table>
-            <h4>Against local incomes</h4>
-            <div class="income-scale" id="income-scale"></div>
-            <ul class="detail-facts" id="detail-facts"></ul>
-            <p class="detail-actions">
-              <button type="button" id="compare-add">Compare this locality</button>
-            </p>
           </div>
-          <p class="visually-hidden" role="status" id="detail-live"></p>
-        </article>
-      </div>
+          <div class="detail-grid">
+            <div class="detail-col">
+              <h4>Where the money goes</h4>
+              <div class="stack-bar" id="stack-bar" role="img" aria-label=""></div>
+              <table class="component-table" id="component-table">
+                <caption class="visually-hidden">Budget components</caption>
+                <tbody></tbody>
+              </table>
+              <p class="cite-line">Source: <a href="https://www.epi.org/resources/budget/" target="_blank" rel="noopener noreferrer">EPI Family Budget Calculator 2026<span class="visually-hidden"> (opens in new tab)</span></a>,
+                2025 dollars. Display rounded to the nearest $100;
+                exact values in the <a href="#sources">downloadable data</a>.</p>
+            </div>
+            <div class="detail-col">
+              <h4>Against local incomes</h4>
+              <div class="income-scale" id="income-scale"></div>
+              <div id="gap-chart" class="gap-chart"></div>
+              <p class="cite-line">Median income: <a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noopener noreferrer">ACS 2024 5-year<span class="visually-hidden"> (opens in new tab)</span></a>
+                (margin of error shown). Minimum wage:
+                <a href="https://doli.virginia.gov/programs/labor-law/payment-of-wage/" target="_blank" rel="noopener noreferrer">Virginia DOLI<span class="visually-hidden"> (opens in new tab)</span></a>,
+                $12.77/hour in 2026, rising to $13.75 on January 1, 2027.
+                ALICE anchors are Virginia state averages, 2024.</p>
+            </div>
+          </div>
+          <ul class="detail-facts" id="detail-facts"></ul>
+          <div class="chart-grid">
+            <div class="chart-panel">
+              <h4 id="kids-chart-title">What another child costs here</h4>
+              <div id="kids-chart"></div>
+              <p class="cite-line">EPI budgets at fixed child ages
+                (4, 8, 12, 16) — infant care is not priced and costs
+                materially more.</p>
+            </div>
+            <div class="chart-panel">
+              <h4>Households below the ALICE Threshold</h4>
+              <div id="alice-chart"></div>
+              <p class="cite-line">Source: <a href="https://www.unitedforalice.org/the-cost-of-basics/virginia" target="_blank" rel="noopener noreferrer">United For ALICE, 2024<span class="visually-hidden"> (opens in new tab)</span></a>,
+                via Virginia Open Data. Household-mix-weighted
+                threshold — a hardship share, not a budget.</p>
+            </div>
+          </div>
+          <p class="detail-actions">
+            <button type="button" id="compare-add">Compare this locality</button>
+          </p>
+        </div>
+        <div class="chart-grid">
+          <div class="chart-panel">
+            <h4 id="household-chart-title">Required income by household type</h4>
+            <div id="household-chart"></div>
+            <p class="cite-line">EPI 2026 edition, 2025 dollars. The
+              highlighted bar is the household selected above.</p>
+          </div>
+          <div class="chart-panel">
+            <h4 id="distribution-title">How localities spread out</h4>
+            <div id="distribution-chart"></div>
+            <p class="cite-line">All 133 localities, selected household.
+              Marker shows the selected locality; dashed line is the
+              median locality.</p>
+          </div>
+        </div>
+        <p class="visually-hidden" role="status" id="detail-live"></p>
+      </article>
     </section>
 
     <section id="compare-section" class="section" aria-labelledby="compare-heading">
@@ -214,6 +270,11 @@
         <label class="control"><span>Second</span>
           <select id="compare-b"></select></label>
       </div>
+      <div id="compare-chart" class="compare-bars"></div>
+      <p class="cite-line">Budgets: EPI Family Budget Calculator 2026
+        (2025 dollars). Median income: ACS 2024 5-year. ALICE share:
+        United For ALICE 2024. Full references under
+        <a href="#sources">Sources</a>.</p>
       <div class="table-scroll">
         <table class="compare-table" id="compare-table">
           <caption id="compare-caption"></caption>
@@ -230,7 +291,7 @@
       </div>
 
       <details class="explainer" id="how-to-read">
-        <summary>How to read this map</summary>
+        <summary>How to read this map <span class="summary-note">fixed color breaks · three measures, three questions</span></summary>
         <div class="explainer-body">
           <p>Each locality is colored by the selected measure for the selected
             household. Color breaks are <strong>fixed across household
@@ -254,7 +315,7 @@
       </details>
 
       <details class="explainer" id="disagreement">
-        <summary>Why do ALICE, EPI, and MIT disagree?</summary>
+        <summary>Why do ALICE, EPI, and MIT disagree? <span class="summary-note">different standards, not competing estimates</span></summary>
         <div class="explainer-body">
           <p>Because they define &ldquo;making it&rdquo; differently, price
             childcare differently, and use different years. ALICE's Household
@@ -291,7 +352,7 @@
       </details>
 
       <details class="explainer" id="definitions">
-        <summary>Definitions</summary>
+        <summary>Definitions <span class="summary-note">budget · gap · ALICE Threshold · Fair Market Rent</span></summary>
         <div class="explainer-body">
           <dl>
             <dt>EPI budget (required income)</dt>
@@ -337,7 +398,7 @@
       </details>
 
       <details class="explainer" id="methodology">
-        <summary>Methodology and assumptions</summary>
+        <summary>Methodology and assumptions <span class="summary-note">what EPI prices, what it leaves out, known lags</span></summary>
         <div class="explainer-body">
           <p><strong>Primary layer.</strong> EPI Family Budget Calculator,
             2026 edition, 2025 dollars, all 133 Virginia county-equivalents
@@ -379,7 +440,7 @@
       </details>
 
       <details class="explainer" id="sources">
-        <summary>Data sources, provenance, and downloads</summary>
+        <summary>Data sources, provenance, and downloads <span class="summary-note">every figure traceable to a published file</span></summary>
         <div class="explainer-body">
           <ul id="source-list"></ul>
           <h3>Download the data</h3>
@@ -412,7 +473,7 @@
       benefits-eligibility calculator.</p>
   </footer>
 
-  <script src="assets/js/theme-picker.js?v=20261211-02"></script>
-  <script src="assets/js/app.js?v=20261211-02"></script>
+  <script src="assets/js/theme-picker.js?v=20261211-03"></script>
+  <script src="assets/js/app.js?v=20261211-03"></script>
 </body>
 </html>

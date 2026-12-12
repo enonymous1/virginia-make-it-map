@@ -6,6 +6,23 @@ Semantic Versioning where the project is versioned.
 
 ## [Unreleased]
 
+### Changed
+
+- Tax-map-parity site upgrade: sticky section nav with scrollspy
+  (nav row only pins on mobile), full-width map card with legend
+  counts, and a generic locality card under the map that shows
+  the statewide picture before a selection and fills on select
+  (no locality is pre-selected). New vanilla charts replace
+  prose: required income by household type, distribution
+  histogram across the 133 localities with a selected-locality
+  marker, gap-vs-median diverging bar, what-another-child-costs
+  bars, ALICE hardship share vs statewide, and compare bars.
+  Citation lines (source + vintage) sit under each heavy figure;
+  explainers gained headline notes, hash auto-open, and print
+  expand/restore. Mobile map top moved from 843px to 697px;
+  first-load payload 107,608 gzip bytes, inside the 112 KiB
+  budget.
+
 ### Fixed
 
 - Pre-push review fixes: ALICE state anchors now use the

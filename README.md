@@ -48,19 +48,28 @@ so a stale shot is detectable.
   hardship shares by locality, with history for 2010, 2012, 2014,
   2016, 2018, 2019, and 2021–2024 (not annual).
 
-Every locality has a detail panel (stacked seven-component
-budget, hourly equivalent, income-scale comparison against the
-ACS median, the $12.77/hour Virginia minimum wage for 2026
-($13.75/hour from 2027-01-01), and ALICE state-average
-Survival/Stability anchors where ALICE publishes a matching type
-— only 4 of the 10 household types have anchors (1 adult,
-2 adults, and 2 adults + 2 children have both Survival and
-Stability; 1 adult + 1 child has Survival only; the other six
-types have none) — plus child delta, rank, and HUD Fair Market
-Rent context), plus search, an A–Z index, compare-two,
-deep links (`?locality=spotsylvania-county&household=2p2c`), and
+The page follows the companion sales-tax map's layout: a sticky
+section nav (only the nav row pins on mobile) with scrollspy, a
+full-width map card, and a locality card underneath it. Before a
+selection the card shows the statewide picture (lowest/median/
+highest locality, required income by household type, and the
+distribution across all 133 localities); selecting a locality
+fills it with the stacked seven-component budget, hourly
+equivalent, income-scale and gap-vs-median charts against the ACS
+median (with margin of error), the $12.77/hour Virginia minimum
+wage for 2026 ($13.75/hour from 2027-01-01), and ALICE
+state-average Survival/Stability anchors where ALICE publishes a
+matching type — only 4 of the 10 household types have anchors
+(1 adult, 2 adults, and 2 adults + 2 children have both Survival
+and Stability; 1 adult + 1 child has Survival only; the other six
+types have none) — plus what-another-child-costs and
+below-ALICE-Threshold charts, HUD Fair Market Rent context, and a
+citation line (source + vintage) under each heavy figure. Search,
+an A–Z index, compare-two with bar chart, deep links
+(`?locality=spotsylvania-county&household=2p2c`), and folded
 explainers covering why ALICE, EPI, and MIT disagree (MIT shown
-for four spot-check localities within its citation allowance).
+for four spot-check localities within its citation allowance)
+complete the page.
 
 Methodology, assumptions, and caveats: [docs/methodology.md](docs/methodology.md).
 Sources and provenance: [docs/data-sources.md](docs/data-sources.md) and

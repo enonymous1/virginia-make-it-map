@@ -156,7 +156,10 @@ def test_controls_and_map_layout_css():
                        "compare-table"):
         assert f'id="{element_id}"' in index, element_id
     css = read("assets/css/site.css")
-    assert ".map-detail-grid {" in css
+    # Full-width map card, detail card below it (tax-map layout).
+    assert ".map-detail-grid" not in css
+    assert "max-width: 1050px" in css
+    assert ".detail-grid, .chart-grid {" in css
     assert "--ramp-1:" in css and "--ramp-7:" in css
     assert "scrollbar-gutter: stable" in css
     assert "@media (prefers-reduced-motion: reduce)" in css
@@ -348,3 +351,38 @@ def test_freshness_disclaimer_and_wage_rise():
     assert "rising to" in index and "$13.75 on January 1, 2027" in index
     assert "not financial advice" in index
     assert "CC BY-NC-SA 4.0" in read("404.html")
+
+
+def test_sticky_nav_scrollspy_and_charts():
+    index = read("index.html")
+    css = read("assets/css/site.css")
+    js = read("assets/js/app.js")
+    # Sticky header; mobile pins only the nav row (negative top).
+    assert "position: sticky; top: 0; z-index: 45" in css
+    assert "top: -3.3rem" in css
+    assert '.site-nav a[aria-current="true"]' in css
+    assert "scroll-margin-top: 4rem" in css
+    assert "IntersectionObserver" in js
+    assert "aria-current" in js
+    # Nav is never hidden on mobile.
+    assert ".site-nav {\n    display: none" not in css
+    # Generic locality card: placeholder + chart panels present,
+    # no locality pre-selected by default.
+    for element_id in ("detail-placeholder", "household-chart",
+                       "distribution-chart", "kids-chart", "alice-chart",
+                       "gap-chart", "compare-chart"):
+        assert f'id="{element_id}"' in index, element_id
+    assert "state.selected = state.bySlug[loc] ? loc : null;" in js
+    for marker in ("renderHouseholdChart", "renderDistribution",
+                   "renderKidsAlice", "hist-marker", "alice-fill"):
+        assert marker in js, marker
+    # Heavy figures carry citation lines with source + vintage.
+    assert index.count('class="cite-line"') >= 6
+    for cite in ("EPI Family Budget Calculator 2026",
+                 "ACS 2024 5-year", "United For ALICE, 2024",
+                 "Virginia DOLI"):
+        assert cite in index, cite
+    # Accordion hash-open + print restore.
+    for marker in ("openHashTarget", "afterprint", "printState"):
+        assert marker in js, marker
+    assert ".summary-note" in css

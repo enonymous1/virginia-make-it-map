@@ -191,8 +191,10 @@ def check_workflows(root: Path, errors: list[str]) -> None:
 
 
 # First-load payload budget (gzip bytes): index + CSS + JS + the two
-# JSON payloads. Measured 101,649 B at v1.0.0; budget is that plus
-# ~10% headroom. Raising it requires a stated reason in the commit.
+# JSON payloads. Measured 107,608 B after the tax-map-parity
+# upgrade (sticky nav, full-width map, charts, citations) — still
+# inside the original budget. Raising it requires a stated reason
+# in the commit.
 PAYLOAD_FILES = ["index.html", "assets/css/site.css", "assets/js/app.js",
                  "assets/js/theme-picker.js", "data/site_data.json",
                  "data/map_paths.json"]

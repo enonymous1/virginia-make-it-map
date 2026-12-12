@@ -100,14 +100,20 @@
             ? (v < 0 ? "-$" : "$") + Math.abs(v / 1000) + "k"
             : money(v);
         };
+    var counts = [];
+    state.data.localities.forEach(function (loc) {
+      var c = rampClass(metricValue(loc)) - 1;
+      counts[c] = (counts[c] || 0) + 1;
+    });
     var html = "";
     for (var i = 0; i <= breaks.length; i += 1) {
       var label;
       if (i === 0) { label = "<" + fmt(breaks[0]); }
       else if (i === breaks.length) { label = fmt(breaks[i - 1]) + "+"; }
       else { label = fmt(breaks[i - 1]) + "\u2013" + fmt(breaks[i]); }
-      html += '<span><span class="swatch" style="background:var(--ramp-' +
-        (i + 1) + ')"></span>' + esc(label) + "</span>";
+      html += '<span><span class="swatch" aria-hidden="true" ' +
+        'style="background:var(--ramp-' + (i + 1) + ')"></span>' +
+        esc(label) + " (" + (counts[i] || 0) + ")</span>";
     }
     $("legend").innerHTML = html;
     $("metric-definition").textContent = METRIC_DEFS[state.metric];
@@ -158,10 +164,140 @@
       'stroke-width="2"/></svg>';
   }
 
+
+  function medianOf(vals) {
+    var s = vals.slice().sort(function (a, b) { return a - b; });
+    return s[Math.floor(s.length / 2)];
+  }
+
+  function renderHouseholdChart(loc) {
+    var rows = state.data.meta.households.map(function (h) {
+      var v = loc ? total(loc, h.code)
+        : medianOf(state.data.localities.map(function (l) {
+            return total(l, h.code);
+          }));
+      return { label: h.label, code: h.code, value: v };
+    });
+    var max = Math.max.apply(null, rows.map(function (r) { return r.value; }));
+    $("household-chart-title").textContent = loc
+      ? "Required income by household type in " + loc.name
+      : "Required income by household type (median locality)";
+    $("household-chart").innerHTML = rows.map(function (r) {
+      return '<div class="hbar-row' +
+        (r.code === state.household ? " active" : "") + '"><span>' +
+        esc(r.label) + '</span><span class="hbar-track">' +
+        '<span class="hbar" style="display:block;width:' +
+        (r.value / max * 100).toFixed(1) + '%"></span></span>' +
+        '<span class="hbar-val">' + money(r.value) + "</span></div>";
+    }).join("");
+    $("household-chart").setAttribute("role", "img");
+    $("household-chart").setAttribute("aria-label",
+      "Bar chart: " + rows.map(function (r) {
+        return r.label + " " + money(r.value);
+      }).join(", "));
+  }
+
+  function renderDistribution(loc) {
+    var vals = state.data.localities.map(function (l) {
+      return total(l, state.household);
+    });
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    var bins = 18, counts = new Array(bins).fill(0);
+    vals.forEach(function (v) {
+      var i = Math.min(bins - 1, Math.floor((v - min) / (max - min) * bins));
+      counts[i] += 1;
+    });
+    var peak = Math.max.apply(null, counts);
+    var W = 560, H = 170, pad = 26, bw = (W - 2 * pad) / bins;
+    function x(v) { return pad + (v - min) / (max - min) * (W - 2 * pad); }
+    var selBin = loc ? Math.min(bins - 1,
+      Math.floor((total(loc, state.household) - min) / (max - min) * bins)) : -1;
+    var rects = counts.map(function (c, i) {
+      var h = c / peak * (H - 46);
+      return '<rect class="hist-bar' + (i === selBin ? " hot" : "") +
+        '" x="' + (pad + i * bw + 1).toFixed(1) + '" y="' +
+        (H - 24 - h).toFixed(1) + '" width="' + (bw - 2).toFixed(1) +
+        '" height="' + h.toFixed(1) + '"><title>' + c +
+        " localities</title></rect>";
+    }).join("");
+    var med = medianOf(vals);
+    $("distribution-title").textContent =
+      "How localities spread out — " +
+      householdMeta(state.household).label.toLowerCase();
+    $("distribution-chart").innerHTML =
+      '<svg class="histogram" viewBox="0 0 ' + W + " " + H +
+      '" role="img" aria-label="Histogram of required income across 133 ' +
+      "localities, " + money(min) + " to " + money(max) +
+      ", median locality " + money(med) +
+      (loc ? ", " + loc.name + " at " + money(total(loc, state.household)) : "") +
+      '">' + rects +
+      '<line class="hist-median" x1="' + x(med).toFixed(1) + '" x2="' +
+      x(med).toFixed(1) + '" y1="8" y2="' + (H - 24) + '"/>' +
+      (loc ? '<line class="hist-marker" x1="' +
+        x(total(loc, state.household)).toFixed(1) + '" x2="' +
+        x(total(loc, state.household)).toFixed(1) + '" y1="4" y2="' +
+        (H - 24) + '"/>' : "") +
+      '<text class="hist-axis" x="' + pad + '" y="' + (H - 6) + '">' +
+      money(min) + '</text><text class="hist-axis" text-anchor="end" x="' +
+      (W - pad) + '" y="' + (H - 6) + '">' + money(max) + "</text>" +
+      '<text class="hist-axis" text-anchor="middle" x="' + x(med).toFixed(1) +
+      '" y="' + (H - 6) + '">median ' + money(med) + "</text></svg>" +
+      (loc ? '<p class="chart-caption">' + esc(loc.name) + " needs " +
+        money(total(loc, state.household)) + " — rank " +
+        ranks(state.household)[loc.slug] + " of 133 (1 = highest).</p>" : "");
+  }
+
+  function renderKidsAlice(loc, meta, tot) {
+    var kids = $("kids-chart");
+    if (meta.children < 4) {
+      var nextCode = meta.adults + "p" + (meta.children + 1) + "c";
+      var next = total(loc, nextCode);
+      var max = Math.max(tot, next);
+      function krow(label, v, active) {
+        return '<div class="hbar-row' + (active ? " active" : "") +
+          '"><span>' + esc(label) + '</span><span class="hbar-track">' +
+          '<span class="hbar kids-bar" style="display:block;width:' +
+          (v / max * 100).toFixed(1) + '%"></span></span>' +
+          '<span class="hbar-val">' + money(v) + "</span></div>";
+      }
+      kids.innerHTML = krow(meta.label, tot, true) +
+        krow(householdMeta(nextCode).label, next, false) +
+        '<p class="chart-caption">Adding a child: <strong>' +
+        (next >= tot ? "+" : "") + money(next - tot) + "/year</strong> (" +
+        hourly(next - tot) + " more).</p>";
+    } else {
+      kids.innerHTML = '<p class="chart-caption">EPI prices up to four ' +
+        "children; this is the largest household type.</p>";
+    }
+    var below = 0, households = 0;
+    state.data.localities.forEach(function (l) {
+      below += l.alice.below; households += l.alice.households;
+    });
+    var stateShare = below / households * 100;
+    $("alice-chart").innerHTML =
+      '<div class="alice-track" role="img" aria-label="' +
+      loc.alice.share.toFixed(1) + "% of households in " + esc(loc.name) +
+      " below the ALICE Threshold in 2024; Virginia overall " +
+      stateShare.toFixed(1) + '%">' +
+      '<div class="alice-fill" style="width:' +
+      loc.alice.share.toFixed(1) + '%"></div>' +
+      '<span class="alice-state" style="left:' + stateShare.toFixed(1) +
+      '%" title="Virginia overall ' + stateShare.toFixed(1) + '%"></span></div>' +
+      '<p class="chart-caption"><strong>' + loc.alice.share.toFixed(1) +
+      "%</strong> here (" + loc.alice.below.toLocaleString("en-US") +
+      " of " + loc.alice.households.toLocaleString("en-US") +
+      " households) vs <strong>" + stateShare.toFixed(1) +
+      "%</strong> statewide (tick). " + sparkline(loc.alice.history) +
+      "</p>";
+  }
+
+
   function renderDetail() {
     var loc = state.bySlug[state.selected];
     $("detail-placeholder").hidden = !!loc;
     $("detail-body").hidden = !loc;
+    renderHouseholdChart(loc || null);
+    renderDistribution(loc || null);
     if (!loc) { return; }
     var meta = householdMeta(state.household);
     var vals = loc.epi[state.household];
@@ -228,43 +364,27 @@
         : "") + "</p>";
 
     var gap = tot - loc.acs.income;
+    var gapScale = Math.max(Math.abs(gap), tot * 0.6);
+    var gapPct = Math.min(50, Math.abs(gap) / gapScale * 50);
+    $("gap-chart").innerHTML =
+      '<div class="gap-track" role="img" aria-label="Budget minus median ' +
+      "household income: " + money(gap) + '">' +
+      '<span class="gap-fill ' + (gap >= 0 ? "over" : "under") +
+      '" style="' + (gap >= 0
+        ? "left:50%;width:" + gapPct.toFixed(1) + "%"
+        : "right:50%;width:" + gapPct.toFixed(1) + "%") + '"></span>' +
+      '<span class="gap-zero"></span></div>' +
+      '<p class="chart-caption">Budget vs median household income: ' +
+      "<strong>" + (gap >= 0 ? money(gap) + " above" : money(-gap) +
+      " below") + "</strong> (" + (tot / loc.acs.income).toFixed(2) +
+      "\u00D7 the median; center line = median).</p>";
+    renderKidsAlice(loc, meta, tot);
     var rank = ranks(state.household)[loc.slug];
     var facts = [];
-    facts.push("Rank <strong>" + rank + " of 133</strong> (1 = highest required " +
-      "income) for " + esc(meta.label.toLowerCase()) + ".");
-    facts.push(gap >= 0
-      ? "The budget is <strong>" + money(gap) + " above</strong> the median " +
-        "household income here (" + (tot / loc.acs.income).toFixed(2) + "\u00D7)."
-      : "The median household earns <strong>" + money(-gap) + " more</strong> " +
-        "than this budget (" + (tot / loc.acs.income).toFixed(2) + "\u00D7 the median).");
     facts.push("That is <strong>" +
       (tot / state.data.meta.min_wage_annual).toFixed(1) +
       " full-time minimum-wage jobs</strong> at $" +
       state.data.meta.min_wage_hourly.toFixed(2) + "/hour.");
-    if (meta.children < 4) {
-      var nextCode = meta.adults + "p" + (meta.children + 1) + "c";
-      var nextVals = loc.epi[nextCode];
-      var biggest = null;
-      COMPONENTS.forEach(function (c, i) {
-        var delta = nextVals[i] - vals[i];
-        if (!biggest || delta > biggest.delta) {
-          biggest = { label: c[1].toLowerCase(), delta: delta };
-        }
-      });
-      var childDelta = total(loc, nextCode) - tot;
-      facts.push("Adding another child here: <strong>" +
-        (childDelta >= 0 ? "+" : "") + money(childDelta) +
-        "/year</strong>" +
-        (biggest && biggest.delta > 0
-          ? " \u2014 the largest increase is " + esc(biggest.label) +
-            " (" + money(biggest.delta) + ")."
-          : "."));
-    }
-    facts.push("<strong>" + loc.alice.share.toFixed(1) + "%</strong> of households " +
-      "were below the ALICE Threshold in 2024 (" +
-      loc.alice.below.toLocaleString("en-US") + " of " +
-      loc.alice.households.toLocaleString("en-US") + "). " +
-      sparkline(loc.alice.history));
     facts.push("Median gross rent " + moneyExact(loc.acs.rent) + "/month \u00B1 " +
       moneyExact(loc.acs.rent_moe) + " (ACS). HUD FY2026 Fair Market Rent, " +
       "2BR: " + moneyExact(loc.hud.fmr[2]) + "/month \u2014 " +
@@ -285,6 +405,15 @@
     var table = $("compare-table");
     if (!a || !b) { table.querySelector("tbody").innerHTML = ""; return; }
     var meta = householdMeta(state.household);
+    var cmax = Math.max(total(a, state.household), total(b, state.household));
+    $("compare-chart").innerHTML = [a, b].map(function (l) {
+      return '<div class="hbar-row"><span>' + esc(l.name) +
+        '</span><span class="hbar-track"><span class="hbar" ' +
+        'style="display:block;width:' +
+        (total(l, state.household) / cmax * 100).toFixed(1) +
+        '%"></span></span><span class="hbar-val">' +
+        money(total(l, state.household)) + "</span></div>";
+    }).join("");
     $("compare-caption").textContent = meta.label +
       " \u00B7 EPI budget, 2025 dollars \u00B7 difference = second minus first";
     table.querySelector("thead").innerHTML = "<tr><th></th><th>" + esc(a.name) +
@@ -323,8 +452,7 @@
       '<div class="stat"><b>$' + state.data.meta.min_wage_hourly.toFixed(2) +
         "/hour</b><span>Virginia minimum wage, 2026</span></div>";
     $("assumption-line").textContent =
-      "Children are 4 and 8 in the two-child budgets \u2014 no infant care. " +
-      "Two-adult households assume both adults work. No savings.";
+      "No infant care \u00B7 both adults work \u00B7 no savings.";
   }
 
   function refresh() {
@@ -340,11 +468,25 @@
     });
   }
 
-  function select(slug, focusPath) {
+  function select(slug, focusDetail) {
     state.selected = slug;
     setRoving(slug);
     refresh();
-    if (focusPath && state.paths[slug]) { state.paths[slug].focus(); }
+    var input = $("locality-search");
+    if (slug && state.bySlug[slug]) { input.value = state.bySlug[slug].name; }
+    if (!slug) { input.value = ""; return; }
+    var card = $("detail-card");
+    var rect = card.getBoundingClientRect();
+    var reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)").matches;
+    if (focusDetail) {
+      card.scrollIntoView({ behavior: reduced ? "auto" : "smooth",
+                            block: "start" });
+      $("detail-name").focus({ preventScroll: true });
+    } else if (rect.top > window.innerHeight || rect.bottom < 0) {
+      card.scrollIntoView({ behavior: reduced ? "auto" : "smooth",
+                            block: "nearest" });
+    }
   }
 
   function applyView() {
@@ -374,7 +516,8 @@
       p.setAttribute("d", row[1]);
       p.setAttribute("class", "locality");
       p.dataset.slug = slug;
-      p.setAttribute("tabindex", slug === state.selected ? "0" : "-1");
+      p.setAttribute("tabindex",
+        slug === (state.selected || sorted[0].slug) ? "0" : "-1");
       p.setAttribute("role", "button");
       svg.appendChild(p);
       state.paths[slug] = p;
@@ -389,7 +532,7 @@
       if (!slug) { return; }
       var idx = sorted.findIndex(function (l) { return l.slug === slug; });
       if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault(); select(slug);
+        e.preventDefault(); select(slug, true);
       } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
         e.preventDefault();
         var next = sorted[(idx + 1) % sorted.length];
@@ -541,7 +684,7 @@
     sorted.forEach(function (loc) {
       var b = document.createElement("button");
       b.type = "button"; b.textContent = loc.name; b.dataset.slug = loc.slug;
-      b.addEventListener("click", function () { select(loc.slug); });
+      b.addEventListener("click", function () { select(loc.slug, true); });
       index.appendChild(b);
     });
 
@@ -587,9 +730,10 @@
           ? Math.min(matches.length - 1, active + 1)
           : Math.max(0, active - 1);
         openList();
-      } else if (e.key === "Enter" && active >= 0 && matches[active]) {
+      } else if (e.key === "Enter" && matches.length) {
+        if (active < 0) { active = 0; }
         e.preventDefault();
-        select(matches[active].slug);
+        select(matches[active].slug, true);
         input.value = matches[active].name;
         closeList();
       } else if (e.key === "Escape") { closeList(); }
@@ -616,11 +760,65 @@
         d.open = false;
       });
     });
+    var printState = null;
     window.addEventListener("beforeprint", function () {
+      printState = [];
       document.querySelectorAll("details.explainer").forEach(function (d) {
-        d.open = true;
+        printState.push(d.open); d.open = true;
       });
     });
+    window.addEventListener("afterprint", function () {
+      if (!printState) { return; }
+      document.querySelectorAll("details.explainer").forEach(function (d, i) {
+        d.open = printState[i];
+      });
+      printState = null;
+    });
+    function openHashTarget() {
+      var id = location.hash.slice(1);
+      if (!id) { return; }
+      var el = document.getElementById(id);
+      if (!el) { return; }
+      var d = el.closest("details.explainer") ||
+        (el.tagName === "DETAILS" ? el : null);
+      if (d && !d.open) {
+        d.open = true;
+        el.scrollIntoView();
+      }
+    }
+    window.addEventListener("hashchange", openHashTarget);
+    document.querySelectorAll('.site-nav a[href^="#"]').forEach(
+      function (a) {
+        a.addEventListener("click", function () {
+          var el = document.querySelector(a.getAttribute("href"));
+          var d = el && (el.closest("details.explainer") ||
+            (el.tagName === "DETAILS" ? el : null));
+          if (d) { d.open = true; }
+        });
+      });
+    openHashTarget();
+    /* Scrollspy: first visible section in nav order wins. */
+    var spySections = ["map-section", "detail-card", "compare-section",
+                       "explainers"];
+    var spy = new IntersectionObserver(function () {
+      var current = null;
+      spySections.forEach(function (id) {
+        var el = $(id);
+        if (!el || current) { return; }
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.45 && r.bottom > 80) {
+          current = id;
+        }
+      });
+      document.querySelectorAll(".site-nav a").forEach(function (a) {
+        if (a.getAttribute("href") === "#" + current) {
+          a.setAttribute("aria-current", "true");
+        } else {
+          a.removeAttribute("aria-current");
+        }
+      });
+    }, { rootMargin: "-30% 0px -55% 0px" });
+    spySections.forEach(function (id) { if ($(id)) { spy.observe($(id)); } });
   }
 
   function renderExplainers() {
@@ -643,11 +841,11 @@
   function init() {
     var params = new URLSearchParams(location.search);
     Promise.all([
-      fetch("data/site_data.json?v=20261211-02").then(function (r) {
+      fetch("data/site_data.json?v=20261211-03").then(function (r) {
         if (!r.ok) { throw new Error("site_data.json " + r.status); }
         return r.json();
       }),
-      fetch("data/map_paths.json?v=20261211-02").then(function (r) {
+      fetch("data/map_paths.json?v=20261211-03").then(function (r) {
         if (!r.ok) { throw new Error("map_paths.json " + r.status); }
         return r.json();
       })
@@ -675,10 +873,10 @@
           metric + "\u201D \u2014 showing required income instead.");
       }
       var loc = params.get("locality");
-      state.selected = state.bySlug[loc] ? loc : "spotsylvania-county";
+      state.selected = state.bySlug[loc] ? loc : null;
       if (params.has("locality") && !state.bySlug[loc]) {
         notices.push("We couldn\u2019t find a locality called \u201C" +
-          loc + "\u201D \u2014 showing Spotsylvania County instead; " +
+          loc + "\u201D \u2014 showing the statewide summary; " +
           "search above or pick from the map.");
       }
       var cmp = (params.get("compare") || "").split(",");
